@@ -1,0 +1,42 @@
+---
+import type { Messages } from '../i18n';
+interface Props { messages: Messages; }
+const { messages } = Astro.props;
+const { demo, workflow } = messages.home;
+---
+<section class="section wrap" id="workflow" aria-labelledby="workflow-title">
+  <div class="section-head" data-reveal>
+    <div><p class="eyebrow accent">{messages.home.visual.workflowLink}</p><h2 id="workflow-title">{messages.home.workflowHeading}</h2></div>
+    <p>{workflow[2].body}</p>
+  </div>
+  <div class="workflow" data-demo>
+    <div class="demo-tabs" aria-label={messages.home.visual.workflowLink}>
+      {workflow.slice(0, 3).map((step, i) => <button class="step-button" type="button" data-demo-step={i + 1} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`demo-panel-${i + 1}`}><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{step.title}<span class="step-arrow" aria-hidden="true">↗</span></button>)}
+    </div>
+    <div class="demo-content">
+      <div class="demo-window">
+        <div class="card-top"><span class="eyebrow accent">{demo.label}</span><bdi class="demo-brand" dir="ltr">QtO</bdi></div>
+        <div class="demo-panel" id="demo-panel-1" data-demo-panel="1">
+          <p class="panel-label">{demo.originalLabel}</p><h3>{demo.workflowOriginal}</h3><p>{workflow[0].body}</p>
+        </div>
+        <div class="demo-panel" id="demo-panel-2" data-demo-panel="2">
+          <p class="panel-label">{demo.refinedLabel}</p><h3>{demo.workflowRefined}</h3><p>{workflow[1].body}</p>
+        </div>
+        <div class="demo-panel" id="demo-panel-3" data-demo-panel="3">
+          <h3 class="review-title">{demo.suggestionsLabel}</h3>
+          <ul class="suggestions">
+            {demo.workflowSuggestions.map((suggestion) => <li><label><input type="checkbox" data-demo-selection /><span>{suggestion}</span></label></li>)}
+          </ul>
+          <p>{workflow[3].body}</p>
+          <button class="button demo-action" type="button" data-demo-confirm disabled>{demo.confirm}<span aria-hidden="true">✓</span></button>
+        </div>
+        <div class="demo-panel" id="demo-panel-4" data-demo-panel="4" tabindex="-1">
+          <span class="confirmation-mark" aria-hidden="true">✓</span><h3>{demo.confirmed}</h3><p data-demo-confirmed-items></p><p>{demo.label}</p>
+          <button class="button secondary demo-action" type="button" data-demo-reset>{demo.reset}<span aria-hidden="true">↺</span></button>
+        </div>
+      </div>
+      <p class="demo-status" role="status" data-demo-status data-confirmed={demo.confirmed}></p>
+      <details class="complete-example" data-demo-fallback><summary>{demo.label}</summary><ol>{workflow.map((step) => <li><strong>{step.title}</strong><p>{step.body}</p></li>)}</ol></details>
+    </div>
+  </div>
+</section>

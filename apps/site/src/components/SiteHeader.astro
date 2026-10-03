@@ -1,0 +1,56 @@
+---
+import { localeMetadata, type Locale, type Messages, type PageKey } from '../i18n';
+import { localizedPath } from '../lib/paths';
+import LanguageNav from './LanguageNav.astro';
+
+interface Props {
+  locale: Locale;
+  pageKey: PageKey;
+  messages: Messages;
+}
+
+const { locale, pageKey, messages } = Astro.props;
+const links = [
+  { href: localizedPath(locale, 'home') + '#workflow', label: messages.home.visual.workflowLink },
+  { href: localizedPath(locale, 'home') + '#features', label: messages.home.visual.featuresLink },
+  { href: localizedPath(locale, 'home') + '#download', label: messages.home.preview.androidNav },
+  { href: localizedPath(locale, 'support'), label: messages.navigation.support },
+];
+---
+
+<header class="site-header">
+  <div class="header-inner wrap">
+  <a class="brand" href={localizedPath(locale, 'home')} aria-label={messages.common.brandName}>
+    <img src="/assets/brand/qto-full-logo.png" width="327" height="114" alt={messages.alt.logo} />
+  </a>
+  <nav class="primary-nav" aria-label={messages.navigation.home}>
+    <ul>
+      {links.map((link) => (
+        <li>
+          <a href={link.href}>
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <div class="header-tools">
+    <details class="language-picker">
+      <summary aria-label={messages.common.languageSelector}>
+        <svg class="language-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="7.25" />
+          <path d="M2.75 10h14.5M10 2.75c-2 2-3 4.42-3 7.25s1 5.25 3 7.25c2-2 3-4.42 3-7.25s-1-5.25-3-7.25Z" />
+        </svg>
+        <span>{localeMetadata[locale].nativeLabel}</span>
+        <svg class="language-chevron" aria-hidden="true" viewBox="0 0 12 12" fill="none"><path d="m2.5 4.5 3.5 3 3.5-3" /></svg>
+      </summary>
+      <LanguageNav locale={locale} pageKey={pageKey} messages={messages} />
+    </details>
+    <div class="mobile-menu" data-menu>
+      <button hidden type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu-panel" aria-label={messages.home.visual.menu}><span class="menu-icon" aria-hidden="true"></span></button>
+      <nav id="mobile-menu-panel" data-menu-panel aria-label={messages.home.visual.menu}>{links.map((link) => <a href={link.href}>{link.label}</a>)}</nav>
+    </div>
+  </div>
+  </div>
+  <noscript><nav class="noscript-mobile-nav wrap" aria-label={messages.home.visual.menu}>{links.map((link) => <a href={link.href}>{link.label}</a>)}</nav></noscript>
+</header>

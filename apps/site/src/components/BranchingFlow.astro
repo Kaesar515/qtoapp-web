@@ -1,0 +1,48 @@
+---
+import type { Messages } from '../i18n';
+
+interface Props { messages: Messages; }
+const { messages } = Astro.props;
+const copy = messages.home.branching;
+---
+
+<div class="branch-story" data-branch-flow aria-labelledby="branch-title">
+  <div class="branch-heading" data-reveal>
+    <div>
+      <p class="eyebrow accent">{copy.eyebrow}</p>
+      <h2 id="branch-title">{copy.heading}</h2>
+    </div>
+    <div class="branch-intro">
+      <p>{copy.intro}</p>
+      <button class="branch-play" type="button" data-branch-play data-replay-label={copy.replayLabel} hidden>
+        <span aria-hidden="true">▶</span><span data-branch-play-text>{copy.playLabel}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="branch-source" data-branch-source>
+    <span class="eyebrow">{copy.sourceLabel}</span>
+    <p>{copy.source}</p>
+  </div>
+
+  <svg class="branch-connectors" viewBox="0 0 900 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M450 0 C450 48 144 36 144 120" />
+    <path d="M450 0 L450 120" />
+    <path d="M450 0 C450 48 756 36 756 120" />
+    <circle cx="450" cy="4" r="4" />
+  </svg>
+
+  <div class="branch-destinations">
+    {copy.destinations.map((destination, index) => (
+      <article class="branch-card" data-branch-card style={`--branch-order:${index}`}>
+        <div class="branch-card-top">
+          <span class="eyebrow accent">{destination.label}</span>
+          <span class="branch-number" aria-hidden="true">0{index + 1}</span>
+        </div>
+        <h3>{destination.title}</h3>
+        <p>{destination.body}</p>
+        {index < 2 && <i class="branch-spine" aria-hidden="true"></i>}
+      </article>
+    ))}
+  </div>
+</div>

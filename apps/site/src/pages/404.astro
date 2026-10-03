@@ -1,0 +1,33 @@
+---
+import { getMessages, localeCodes, localeMetadata } from '../i18n';
+import { localizedPath } from '../lib/paths';
+import '../styles/base.css';
+import '../styles/fonts.css';
+
+const messages = getMessages('en');
+if (!messages) throw new Error('English dictionary is required.');
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="description" content={messages.errors.notFoundBody} />
+    <link rel="icon" type="image/png" href="/assets/brand/qto-icon-on-black.png" />
+    <title>{messages.errors.notFoundTitle} — QtO</title>
+  </head>
+  <body>
+    <main class="not-found">
+      <h1>{messages.errors.notFoundTitle}</h1>
+      <p>{messages.errors.notFoundBody}</p>
+      <p><a class="button" href={localizedPath('en', 'home')}>{messages.common.backToHome}</a></p>
+      <nav aria-label={messages.common.languageSelector}>
+        <ul>
+          {localeCodes.map((locale) => <li><a href={localizedPath(locale, 'home')} lang={locale}>{localeMetadata[locale].nativeLabel}</a></li>)}
+        </ul>
+      </nav>
+    </main>
+  </body>
+</html>

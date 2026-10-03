@@ -1,0 +1,25 @@
+---
+import type { Locale, Messages } from '../i18n';
+import { siteConfig } from '../config/site';
+import { resolveAndroidAction } from '../lib/download';
+import { localizedPath } from '../lib/paths';
+import ThoughtBoard from './ThoughtBoard.astro';
+interface Props { locale: Locale; messages: Messages; }
+const { locale, messages } = Astro.props;
+const split = messages.home.heading.indexOf('QtO');
+const supportPath = localizedPath(locale, 'support');
+if (!supportPath) throw new Error('Missing support path.');
+const androidAction = resolveAndroidAction(siteConfig.androidAvailability, messages.download, supportPath);
+---
+<section class="hero wrap" aria-labelledby="page-title">
+  <div class="hero-intro">
+    <p class="eyebrow accent">{messages.home.eyebrow}</p>
+    <h1 id="page-title">{messages.home.heading.slice(0, split)}<span class="accent">{messages.home.heading.slice(split)}</span></h1>
+    <p class="description">{messages.home.intro}</p>
+    <div class="hero-actions">
+      <a class="button" href={siteConfig.androidAvailability.status === 'unavailable' ? '#download' : androidAction.href} target={androidAction.external ? '_blank' : undefined} rel={androidAction.external ? 'noopener noreferrer' : undefined}>{androidAction.label}<span aria-hidden="true">{androidAction.external ? '↗' : '↓'}</span></a>
+      <a class="text-link" href="#workflow">{messages.home.visual.workflowLink}<span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <ThoughtBoard messages={messages} />
+</section>

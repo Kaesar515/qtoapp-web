@@ -1,0 +1,54 @@
+---
+import type { Locale, Messages } from '../i18n';
+import { localizedPath } from '../lib/paths';
+import Hero from './Hero.astro';
+import ProductPreview from './ProductPreview.astro';
+import WorkflowDemo from './WorkflowDemo.astro';
+import BranchingFlow from './BranchingFlow.astro';
+import { siteConfig } from '../config/site';
+import { resolveAndroidAction } from '../lib/download';
+interface Props { locale: Locale; messages: Messages; }
+const { locale, messages } = Astro.props;
+const { home } = messages;
+const supportPath = localizedPath(locale, 'support');
+if (!supportPath) throw new Error('Missing support path.');
+const androidAction = resolveAndroidAction(siteConfig.androidAvailability, messages.download, supportPath);
+---
+<Hero locale={locale} messages={messages} />
+<ProductPreview messages={messages} />
+<WorkflowDemo messages={messages} />
+<section class="section wrap" id="features" aria-labelledby="features-title">
+  <div class="details-grid">
+    <figure class="local-art" data-reveal>
+      <div class="local-device-shell">
+        <div class="local-device-top"><span class="eyebrow accent">{home.localFlow.deviceLabel}</span><i aria-hidden="true"></i></div>
+        <div class="local-device-flow">
+          <div class="local-node local-input"><span class="local-step-number">01</span><span>{home.localFlow.inputLabel}</span></div>
+          <span class="local-arrow" aria-hidden="true">→</span>
+          <div class="local-node local-model"><img src="/assets/brand/qto-icon-on-black.png" width="512" height="512" alt="" loading="lazy" /><span>{home.localFlow.modelLabel}</span></div>
+          <span class="local-arrow" aria-hidden="true">→</span>
+          <div class="local-node local-review"><span class="local-step-number">03</span><span>{home.localFlow.reviewLabel}</span></div>
+        </div>
+      </div>
+      <figcaption>{home.localFlow.caption}</figcaption>
+    </figure>
+    <div class="detail-copy" data-reveal>
+      <p class="eyebrow accent">{home.boundaries[2].title}</p><h2 id="features-title">{home.visual.localHeading}</h2>
+      <p>{home.boundaries[2].body}</p>
+      <details class="local-qualification"><summary>{home.localFlow.connectionLabel}<span class="disclosure-mark" aria-hidden="true"></span></summary><ul>{home.localFlow.connections.map((connection) => <li>{connection}</li>)}</ul></details>
+    </div>
+  </div>
+  <BranchingFlow messages={messages} />
+</section>
+<section class="section wrap faq" id="faq" aria-labelledby="faq-title">
+  <div data-reveal><p class="eyebrow accent">{home.visual.faqLabel}</p><h2 id="faq-title">{home.faqHeading}</h2></div>
+  <div class="faq-list">{home.faq.map((item) => <details><summary>{item.question}<span aria-hidden="true" class="disclosure-mark"></span></summary><p>{item.answer}</p></details>)}</div>
+</section>
+<section class="closing wrap" id="download" aria-labelledby="download-title" data-reveal>
+  <div><p class="eyebrow accent" dir="ltr">QtO / Android</p><h2 id="download-title">{home.visual.closingHeading}</h2><p>{home.preview.closingPayoff}</p></div>
+  <div class="closing-actions">
+    {siteConfig.androidAvailability.status === 'unavailable' ? <span class="android-status"><span aria-hidden="true"></span>{messages.download.unavailable.label}</span> : <a class="button" href={androidAction.href} target="_blank" rel="noopener noreferrer">{androidAction.label}<span aria-hidden="true">↗</span></a>}
+    <p class="availability">{androidAction.status}</p>
+    <a class="text-link" href={supportPath}>{messages.navigation.support}<span aria-hidden="true">↗</span></a>
+  </div>
+</section>

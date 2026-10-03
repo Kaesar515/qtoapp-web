@@ -1,0 +1,75 @@
+---
+import type { Locale, Messages, PageKey, ReleaseMode } from '../i18n';
+import { localeCodes } from '../i18n';
+import { siteConfig } from '../config/site';
+import { localizedPath } from '../lib/paths';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/base.css';
+import '../styles/fonts.css';
+import '../styles/motion.css';
+
+interface Props {
+  locale: Locale;
+  pageKey: PageKey;
+  messages: Messages;
+  title: string;
+  description: string;
+  releaseMode?: ReleaseMode;
+}
+
+const {
+  locale,
+  pageKey,
+  messages,
+  title,
+  description,
+  releaseMode = import.meta.env.PUBLIC_RELEASE_MODE === 'production' ? 'production' : 'draft',
+} = Astro.props;
+const direction = locale === 'ar' ? 'rtl' : 'ltr';
+const canonicalPath = localizedPath(locale, pageKey);
+if (!canonicalPath) throw new Error(`Cannot create canonical path for ${locale}/${pageKey}`);
+const canonicalUrl = new URL(canonicalPath, siteConfig.canonicalOrigin).toString();
+const alternates = localeCodes.map((targetLocale) => {
+  const path = localizedPath(targetLocale, pageKey);
+  if (!path) throw new Error(`Cannot create alternate path for ${targetLocale}/${pageKey}`);
+  return { locale: targetLocale, href: new URL(path, siteConfig.canonicalOrigin).toString() };
+});
+const englishAlternate = alternates.find((item) => item.locale === 'en');
+---
+
+<!doctype html>
+<html lang={locale} dir={direction} data-page-key={pageKey}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    {releaseMode === 'draft' && <meta name="robots" content="noindex,nofollow" />}
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {alternates.map((item) => <link rel="alternate" hreflang={item.locale} href={item.href} />)}
+    {englishAlternate && <link rel="alternate" hreflang="x-default" href={englishAlternate.href} />}
+    <link rel="icon" type="image/png" href="/assets/brand/qto-icon-on-black.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.productName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${siteConfig.canonicalOrigin}/assets/illustrations/thought-path.svg`} />
+    <meta property="og:locale" content={locale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{messages.common.skipToContent}</a>
+    <SiteHeader locale={locale} pageKey={pageKey} messages={messages} />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter locale={locale} pageKey={pageKey} messages={messages} />
+  </body>
+  <script>
+    import '../scripts/motion';
+    import '../scripts/navigation';
+    import '../scripts/feedback';
+  </script>
+</html>

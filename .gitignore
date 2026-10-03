@@ -1,0 +1,37 @@
+# QtO website dependencies and generated output
+apps/site/node_modules/
+apps/site/dist/
+apps/site/.astro/
+apps/site/.vercel/
+apps/site/playwright-report/
+apps/site/test-results/
+apps/site/coverage/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+apps/site/.env
+apps/site/.env.*
+!apps/site/.env.example
+
+# Editor and operating-system metadata
+.DS_Store
+Thumbs.db
+*.log
+
+# Local recovery archives, tool state, and browser caches
+backups/*.tar.gz
+output/
+.agents/
+.codex/
+.aws/
+**/.cache/
+**/.playwright-browsers/
+**/.local-browsers/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore

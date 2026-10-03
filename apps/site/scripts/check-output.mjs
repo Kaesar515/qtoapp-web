@@ -1,0 +1,75 @@
+import { readFile, readdir } from 'node:fs/promises';
+import { extname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const mode = process.argv[2];
+if (mode !== 'draft' && mode !== 'production') {
+  console.error('Usage: node scripts/check-output.mjs <draft|production>');
+  process.exit(2);
+}
+
+const root = fileURLToPath(new URL('../dist', import.meta.url));
+const forbiddenExtensions = new Set(['.env', '.md', '.ts', '.tsx', '.map']);
+const forbiddenNames = new Set(['package.json', 'package-lock.json', 'CODEX.md']);
+const allowedExtensions = new Set(['.html', '.css', '.js', '.json', '.png', '.woff2', '.svg', '.txt', '.xml']);
+const allowedTopLevel = new Set(['_astro', 'assets', 'licenses', 'en', 'de', 'ar', 'ru', '404.html', 'index.html', 'robots.txt', 'sitemap.xml', 'build-metadata.json', 'support', 'beta-feedback', 'privacy', 'impressum', 'ai-reporting', 'accessibility']);
+const secretPattern = /(BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|QTO_RELEASE_APPROVAL_REFERENCE=|QTO_AI_CONTENT_REPORT_ENDPOINT=)/;
+const releasePlaceholderPattern = /(preparation draft|not approved for publication|unresolved|vorbereitungsentwurf|nicht zur veröffentlichung|чернов|не одобрен|مسودة|غير معتمد)/i;
+
+async function walk(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) files.push(...(await walk(path)));
+    else files.push(path);
+  }
+  return files;
+}
+
+let files;
+try {
+  files = await walk(root);
+} catch (error) {
+  console.error(`Output check failed: dist is unavailable (${error.message}).`);
+  process.exit(1);
+}
+
+const relativeFiles = files.map((file) => relative(root, file).replaceAll('\\', '/'));
+const violations = relativeFiles.filter(
+  (file) => forbiddenExtensions.has(extname(file)) || forbiddenNames.has(file.split('/').at(-1)) || !allowedExtensions.has(extname(file)) || !allowedTopLevel.has(file.split('/')[0]),
+);
+
+for (const file of files.filter((path) => ['.html', '.js', '.css', '.json'].includes(extname(path)))) {
+  const content = await readFile(file, 'utf8');
+  if (secretPattern.test(content)) violations.push(`${relative(root, file)} contains a secret marker`);
+  if (mode === 'production' && releasePlaceholderPattern.test(content)) violations.push(`${relative(root, file)} contains draft or unresolved publication content`);
+  if (extname(file) === '.html') {
+    for (const match of content.matchAll(/(?:href|src|content)="(https?:\/\/[^"\s]+|mailto:[^"]+)"/g)) {
+      const destination = match[1];
+      if (destination.startsWith('mailto:')) {
+        if (!destination.startsWith('mailto:support@qtoapp.de')) violations.push(`${relative(root, file)} contains an unexpected mail destination`);
+      } else if (new URL(destination).origin !== 'https://qtoapp.de') {
+        violations.push(`${relative(root, file)} contains an unexpected external destination`);
+      }
+    }
+  }
+}
+
+const metadataPath = join(root, 'build-metadata.json');
+let metadata;
+try { metadata = JSON.parse(await readFile(metadataPath, 'utf8')); } catch { violations.push('build-metadata.json is missing or invalid'); }
+if (metadata?.schemaVersion !== 1 || metadata?.mode !== mode) violations.push(`build metadata does not match requested ${mode} scan`);
+
+const indexPath = join(root, 'index.html');
+const index = await readFile(indexPath, 'utf8').catch(() => '');
+if (!index) violations.push('index.html is missing or empty');
+if (mode === 'draft' && !/noindex,nofollow/.test(index)) violations.push('draft index lacks noindex,nofollow');
+if (mode === 'production' && /noindex,nofollow/.test(index)) violations.push('production index contains draft noindex');
+
+if (violations.length > 0) {
+  console.error(`Output check failed:\n- ${violations.join('\n- ')}`);
+  process.exit(1);
+}
+
+console.log(`Output check passed (${mode}): ${relativeFiles.length} files, no forbidden source/secrets.`);

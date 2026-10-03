@@ -1,0 +1,15 @@
+:root {
+  color-scheme: dark;
+  --color-bg: #050505;
+  --color-surface: #101114;
+  --color-raised: #16181c;
+  --color-soft: #1d2023;
+  --color-border: #2a2d33;
+  --color-accent: #ffb100;
+  --color-warm: #f4e2bf;
+  --color-text: #f7f5f1;
+  --color-muted: #a9afba;
+  --radius-panel: 22px;
+  --page-gutter: 48px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+}

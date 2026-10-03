@@ -1,0 +1,361 @@
+{
+  "locale": "de",
+  "common": {
+    "brandName": "QtO — Quick Thought Organizer",
+    "skipToContent": "Zum Inhalt springen",
+    "languageSelector": "Sprache auswählen",
+    "currentLanguage": "Aktuelle Sprache",
+    "illustrativeExample": "Veranschaulichendes Beispiel",
+    "emailAddress": "support@qtoapp.de",
+    "draftNotice": "Vorbereitungsentwurf — nicht zur Veröffentlichung freigegeben",
+    "backToHome": "Zur Startseite",
+    "onThisPage": "Auf dieser Seite",
+    "footerProduct": "Produkt",
+    "footerHelp": "Hilfe",
+    "footerLegal": "Vertrauen & Rechtliches"
+  },
+  "navigation": {
+    "home": "Startseite",
+    "support": "Support",
+    "beta-feedback": "Beta-Feedback",
+    "privacy": "Datenschutz",
+    "impressum": "Impressum",
+    "ai-reporting": "KI-Meldungen",
+    "accessibility": "Barrierefreiheit"
+  },
+  "download": {
+    "unavailable": {
+      "label": "QtO für Android",
+      "status": "Der Android-Downloadlink wird hier ergänzt."
+    },
+    "testing": {
+      "label": "Am Android-Test teilnehmen",
+      "status": "Der Android-Test ist über die verifizierte Einladung verfügbar und kann Teilnahmebeschränkungen haben."
+    },
+    "public": {
+      "label": "Bei Google Play herunterladen",
+      "status": "QtO für Android ist über den verifizierten Google-Play-Eintrag verfügbar."
+    }
+  },
+  "home": {
+    "visual": {
+      "workflowLink": "So funktioniert’s",
+      "featuresLink": "Funktionen",
+      "menu": "Menü",
+      "localHeading": "Lokale Hilfe. Deine Entscheidung.",
+      "localLabel": "LOKALE KI",
+      "faqLabel": "Gut zu wissen",
+      "closingHeading": "Dein nächster Schritt beginnt mit QtO."
+    },
+    "localFlow": {
+      "deviceLabel": "AUF DIESEM GERÄT",
+      "inputLabel": "Deine Notiz",
+      "modelLabel": "Kompatibles lokales Modell",
+      "reviewLabel": "Du prüfst",
+      "connectionLabel": "Verbindungen nur bei Bedarf",
+      "connections": [
+        "Modell-Download",
+        "Optionaler Sprach-Fallback",
+        "Bestätigte KI-Meldung"
+      ],
+      "caption": "Deine Notiz bleibt auf dem Gerät, während ein kompatibles lokales Modell Vorschläge für deine Prüfung vorbereitet."
+    },
+    "branching": {
+      "eyebrow": "Ein Gedanke, klare Ziele",
+      "heading": "Jeder nächste Schritt kommt an seinen Platz.",
+      "intro": "QtO kann eine ungeordnete Notiz in Vorschläge für eine Aufgabe, eine verfeinerte Notiz oder eine Routine aufteilen. Du entscheidest, was übernommen wird.",
+      "sourceLabel": "Ungeordnete Notiz",
+      "source": "Morgen das Paket abholen. Ich wünsche mir einen ruhigeren Morgen. Nach dem Frühstück dehnen.",
+      "playLabel": "Ablauf zeigen",
+      "destinations": [
+        {
+          "label": "Aufgabe",
+          "title": "Morgen das Paket abholen",
+          "body": "Als Aufgabe hinzufügen"
+        },
+        {
+          "label": "Verfeinerte Notiz",
+          "title": "Ich wünsche mir einen ruhigeren Morgen",
+          "body": "In der Notiz behalten"
+        },
+        {
+          "label": "Routine",
+          "title": "Nach dem Frühstück dehnen",
+          "body": "Als Routine hinzufügen"
+        }
+      ],
+      "replayLabel": "Ablauf erneut zeigen"
+    },
+    "meta": {
+      "title": "QtO — Ungeordnet notieren. Klar weitermachen.",
+      "description": "Gedanken erfassen, Notizen ordnen und vorgeschlagene Aufgaben und Routinen in QtO für Android prüfen."
+    },
+    "eyebrow": "Notizen, aus denen Handlungen werden können",
+    "heading": "Schreib es ungeordnet. QtO macht es klar.",
+    "intro": "Schreib deine Gedanken einfach auf. QtO bewahrt Notizen auf und schlägt Aufgaben oder Routinen vor. Was du übernimmst, entscheidest du.",
+    "workflowHeading": "Vom ungeordneten Gedanken zum klaren nächsten Schritt.",
+    "workflow": [
+      {
+        "title": "Erfassen",
+        "body": "Schreib den Gedanken so auf, wie er kommt."
+      },
+      {
+        "title": "Verfeinern",
+        "body": "Mit einem kompatiblen installierten Modell kann QtO die Notiz auf deinem Gerät ordnen."
+      },
+      {
+        "title": "Prüfen",
+        "body": "Vergleiche ursprüngliche und überarbeitete Notiz, prüfe Vorschläge und bearbeite oder verwerfe sie."
+      },
+      {
+        "title": "Übernehmen",
+        "body": "Füge nur die Aufgaben, Routinen, Labels oder Termine hinzu, die du auswählst."
+      }
+    ],
+    "boundaries": [
+      {
+        "title": "Zuerst erfassen",
+        "body": "Halte den Gedanken fest, ohne zuerst jedes Detail zu ordnen."
+      },
+      {
+        "title": "Vor dem Handeln prüfen",
+        "body": "Behalte die Kontrolle über KI-Vorschläge und entscheide, was zu einer Aufgabe wird."
+      },
+      {
+        "title": "Lokale KI, wenn du sie möchtest",
+        "body": "Mit einem kompatiblen Modell werden unterstützte KI-Vorschläge auf deinem Gerät erstellt. Du prüfst sie, bevor du etwas übernimmst."
+      },
+      {
+        "title": "Sichern, wenn du möchtest",
+        "body": "Erstelle manuell ein Backup oder einen Export und bewahre ihn an einem vertrauenswürdigen Ort auf. Exportierte Kopien liegen außerhalb des Schutzes der App."
+      }
+    ],
+    "featuresHeading": "Deine Gedanken, mit klaren Grenzen.",
+    "features": [
+      {
+        "title": "Notizen, Aufgaben und Routinen zusammen",
+        "body": "Bewahre den Gedanken und die nächste Handlung in derselben App auf."
+      },
+      {
+        "title": "Texterkennung aus ausgewählten Bildern",
+        "body": "Wähle ein Bild in der App und extrahiere lesbaren Text. Das Ergebnis hängt vom Bild ab und sollte geprüft werden."
+      },
+      {
+        "title": "Erinnerungen für geplante Arbeit",
+        "body": "Lege Erinnerungen für Aufgaben und Routinen fest. Die Zustellung hängt von Benachrichtigungsrechten und Geräteverhalten ab."
+      },
+      {
+        "title": "Sprache mit klarer Grenze",
+        "body": "QtO prüft die Spracherkennung auf dem Gerät. Ist sie nicht verfügbar, darf der konfigurierte Systemanbieter Audio nur nach Zustimmung online verarbeiten."
+      }
+    ],
+    "faqHeading": "Fragen, klar beantwortet.",
+    "faq": [
+      {
+        "question": "Braucht QtO das Internet?",
+        "answer": "Notizen und unterstützte KI-Verarbeitung bleiben auf dem Gerät. Die Installation eines Modells braucht Internet. Ein zugelassener System-Sprachdienst oder eine bestätigte KI-Meldung kann es ebenfalls nutzen."
+      },
+      {
+        "question": "Übernimmt QtO KI-Vorschläge automatisch?",
+        "answer": "Im Prüfschritt kannst du Vorschläge auswählen, bearbeiten oder verwerfen, bevor du sie übernimmst."
+      },
+      {
+        "question": "Ist ein Modell in der App enthalten?",
+        "answer": "Der geprüfte Quellcode enthält kein Modell. Vor der Nutzung unterstützter KI-Funktionen muss ein kompatibles Modell installiert werden."
+      },
+      {
+        "question": "Kann ich meine Daten sichern?",
+        "answer": "Ja. QtO enthält manuelle Aktionen zum Sichern, Wiederherstellen, Speichern einer Kopie und Teilen. Bewahre exportierte Kopien sorgfältig auf, da sie außerhalb des App-Schutzes liegen."
+      }
+    ],
+    "demo": {
+      "label": "Veranschaulichendes Beispiel",
+      "originalLabel": "Originalnotiz",
+      "original": "Morgen Kaffee kaufen. Den Entwurf am Freitag senden. Nach dem Mittagessen spazieren gehen.",
+      "refinedLabel": "Bereinigte Notiz",
+      "refined": "Den Kaffeekauf planen, den Entwurf am Freitag senden und nach dem Mittagessen einen Spaziergang einplanen.",
+      "suggestionsLabel": "Vorschläge zur Prüfung",
+      "suggestions": [
+        "Aufgabe: Morgen Kaffee kaufen",
+        "Aufgabe: Den Entwurf am Freitag senden",
+        "Routine: Nach dem Mittagessen spazieren gehen"
+      ],
+      "confirm": "Auswahl hinzufügen",
+      "confirmed": "Die ausgewählten Beispiele wurden in dieser Demonstration hinzugefügt.",
+      "reset": "Beispiel zurücksetzen",
+      "workflowOriginal": "Nächste Woche einen Zahnarzttermin vereinbaren. Vor dem Schlafengehen lesen.",
+      "workflowRefined": "Zahnarzttermin für nächste Woche vereinbaren. Vor dem Schlafengehen lesen.",
+      "workflowSuggestions": [
+        "Aufgabe: Nächste Woche einen Zahnarzttermin vereinbaren",
+        "Routine: Vor dem Schlafengehen lesen"
+      ]
+    },
+    "preview": {
+      "eyebrow": "Ein Blick in QtO",
+      "notesLabel": "Notizen",
+      "note": "Ein ruhiger Ort für die Ideen, die ich behalten möchte.",
+      "caption": "Beispielansicht auf Grundlage der Notizen-Navigation von QtO; kein App-Screenshot.",
+      "navigationLabel": "Beispielhafte App-Navigation",
+      "tabs": [
+        "KI-Inbox",
+        "Aufgaben",
+        "Notizen",
+        "Routine",
+        "Statistik"
+      ],
+      "androidNav": "Android",
+      "closingPayoff": "Deine Gedanken haben einen Platz. Den nächsten Schritt bestimmst du."
+    }
+  },
+  "support": {
+    "meta": {
+      "title": "QtO Hilfe und Support",
+      "description": "Datenschutzbewusste Hilfe für QtO unter Android."
+    },
+    "heading": "Wie können wir helfen?",
+    "intro": "Beschreibe mit Beispielinhalten, was passiert ist, und nenne bei Bedarf den sichtbaren Status und die Schritte.",
+    "privacyWarning": "Sende keine Passwörter, persönlichen Notizen, vollständigen Chatverläufe, Backups, Ausweisdokumente oder Modelldateien.",
+    "contactLabel": "Support per E-Mail",
+    "topics": [
+      {
+        "title": "Modelldownloads",
+        "body": "Modelldateien können groß sein. Prüfe freien Speicher, Verbindung und den sichtbaren App-Status. Lösche nicht zuerst den App-Speicher, da Daten verloren gehen können."
+      },
+      {
+        "title": "Sprache",
+        "body": "Die Erkennung auf dem Gerät hängt vom verfügbaren Sprachdienst ab. Ein internetfähiger Ersatzdienst erfordert Information und Zustimmung. Texteingabe bleibt verfügbar."
+      },
+      {
+        "title": "Backups",
+        "body": "Automatische Android-Backups sind nach der aktuellen Richtlinie deaktiviert. Manuelle Exporte erfordern deine Handlung und eine sichere Aufbewahrung."
+      },
+      {
+        "title": "KI-Antworten",
+        "body": "Lokale KI kann falsch liegen. Prüfe Ausgaben und Vorschläge, bevor du dich darauf verlässt."
+      },
+      {
+        "title": "Erinnerungen und Akku",
+        "body": "Prüfe Benachrichtigungsrechte und die aktuellen App-Hinweise. Geräteeinstellungen können die Zustellung beeinflussen."
+      }
+    ]
+  },
+  "feedback": {
+    "meta": {
+      "title": "QtO Beta-Feedback",
+      "description": "Sende gewöhnliches Beta-Feedback mit einer datenschutzbewussten Vorlage."
+    },
+    "heading": "Hilf mit, QtO zu verbessern.",
+    "intro": "Kopiere die Vorlage, trage nur Informationen ein, die du teilen möchtest, und sende sie per E-Mail an den Support. Diese Seite sendet nichts automatisch.",
+    "privacyWarning": "Screenshots sind optional. Verwende Beispielinhalte und entferne private Details. Nutze für problematische KI-Ausgaben die separate Melden-Aktion in der App, wenn der Dienst verfügbar ist.",
+    "template": "QtO-Version/Build:\nTelefon und Android-Version:\nProblemkategorie:\n\nMeine Schritte:\n1.\n2.\n3.\n\nErwartetes Ergebnis:\n\nTatsächliches Ergebnis:\n\nHäufigkeit:\nÄndert ein Neustart von QtO etwas?\nDatenschutzgerechter Screenshot oder Video angehängt?",
+    "copyAction": "Vorlage kopieren",
+    "emailAction": "E-Mail-App öffnen",
+    "copiedStatus": "Vorlage kopiert.",
+    "copyFailedStatus": "Kopieren fehlgeschlagen. Wähle die sichtbare Vorlage aus und kopiere sie manuell.",
+    "nextStep": "Deine E-Mail-App öffnet einen Entwurf. Prüfe ihn, bevor du ihn sendest."
+  },
+  "privacy": {
+    "meta": {
+      "title": "QtO Datenschutz-Vorbereitung",
+      "description": "Vorbereitungsentwurf zu Daten in App, Website, E-Mail und optionalen Meldungen."
+    },
+    "heading": "Datenschutz",
+    "draftNotice": "Dies ist ein Vorbereitungsentwurf. Angaben zu Betreiber, Auftragsverarbeitern, Aufbewahrung, Rechtsgrundlagen und Gültigkeitsdatum müssen noch freigegeben werden.",
+    "intro": "Die endgültige Erklärung muss mit der veröffentlichten App und Website übereinstimmen. Sie darf keinen ungeprüften Dienst als aktiv darstellen.",
+    "sections": [
+      {
+        "title": "App-Daten",
+        "body": "Notizen und App-Einträge sollen auf dem Gerät bleiben. Das genaue Release-Verhalten muss vor Veröffentlichung bestätigt werden."
+      },
+      {
+        "title": "Modelle und optionale Verbindungen",
+        "body": "Modelldownloads brauchen eine Verbindung. Ein zugelassener System-Sprachdienst kann Audio online verarbeiten."
+      },
+      {
+        "title": "Bilder und Exporte",
+        "body": "Die Texterkennung verarbeitet von dir ausgewählte Bilder. Manuelle Exporte verlassen beim Speichern oder Teilen den Schutz der App."
+      },
+      {
+        "title": "KI-Meldungen",
+        "body": "Eine bestätigte Meldung darf nur dann einen separaten Onlinedienst nutzen, wenn eine konfigurierte Version und ein aktiver Empfänger verifiziert sind."
+      },
+      {
+        "title": "Website und Support",
+        "body": "Das Hosting kann Netzwerkprotokolle verarbeiten. Support-E-Mails übertragen Informationen an die beteiligten Mailanbieter und Empfänger."
+      },
+      {
+        "title": "Deine Wahl und Kontakt",
+        "body": "Aufbewahrung, Rechte, Löschung, Auftragsverarbeiter, Kontaktdaten und Gültigkeitsdatum müssen noch freigegeben werden."
+      }
+    ]
+  },
+  "impressum": {
+    "meta": {
+      "title": "QtO Impressum-Vorbereitung",
+      "description": "Vorbereitungsentwurf für die Anbieterkennzeichnung von QtO."
+    },
+    "heading": "Impressum",
+    "draftNotice": "Diese Seite ist unvollständig und nicht zur Veröffentlichung freigegeben.",
+    "body": "Bekannte Entwurfsangaben: Ali Ajib und support@qtoapp.de. Veröffentlichungsfähige Anschrift, Rechtsform sowie gegebenenfalls Register- oder Steuerangaben sind ungeklärt und dürfen nicht erfunden werden.",
+    "contactLabel": "Kontakt"
+  },
+  "aiReporting": {
+    "meta": {
+      "title": "Eine KI-Antwort in QtO melden",
+      "description": "Informationen über den bedingten In-App-Ablauf zum Melden von KI-Ausgaben."
+    },
+    "heading": "Eine KI-Antwort melden",
+    "intro": "In der App gibt es eine separate Aktion für ausgewählte KI-Antworten. Vor dem Senden siehst du eine Vorschau und bestätigst selbst. Diese Website nimmt keine Meldungen entgegen.",
+    "status": "Das Senden von KI-Meldungen ist derzeit nicht verfügbar. Für gewöhnliche Probleme nutze den Support.",
+    "details": [
+      {
+        "title": "Du entscheidest",
+        "body": "In der App wählst du die Antwort aus, prüfst die Vorschau und bestätigst, bevor etwas gesendet wird."
+      },
+      {
+        "title": "Diese Website",
+        "body": "Hier gibt es kein Meldeformular und keinen Upload. Nutze die Aktion in der App, sobald sie verfügbar ist."
+      }
+    ],
+    "action": "Gewöhnlichen Support erhalten"
+  },
+  "accessibility": {
+    "meta": {
+      "title": "Vorbereitung zur Barrierefreiheit der QtO-Website",
+      "description": "Vorbereitungsentwurf für die Erklärung zur Barrierefreiheit der QtO-Website."
+    },
+    "heading": "Barrierefreiheit",
+    "draftNotice": "Lokaler Entwurf. Die abschließende Barrierefreiheitsprüfung einschließlich manuellem Zoom und Gerätetests steht noch aus.",
+    "intro": "Die Website ist für Tastaturbedienung, verschiedene Bildschirmgrößen, reduzierte Bewegung und vier Sprachen gestaltet. Melde uns Schwierigkeiten bei der Nutzung.",
+    "items": [
+      {
+        "title": "Tastatur",
+        "body": "Navigation, Menüs, Beispiel und Feedback-Bedienelemente sind mit der Tastatur und sichtbarem Fokus nutzbar."
+      },
+      {
+        "title": "Lesen und Zoom",
+        "body": "Layouts wurden auf schmalen und breiten Bildschirmen geprüft. Die manuelle Prüfung des Browser-Zooms steht noch aus."
+      },
+      {
+        "title": "Bewegung",
+        "body": "Die Website berücksichtigt reduzierte Bewegung und hält Informationen auch ohne Animation bereit."
+      },
+      {
+        "title": "Sprachen",
+        "body": "Die Website ist auf Deutsch, Englisch, Arabisch und Russisch verfügbar. Arabisch wird von rechts nach links dargestellt."
+      }
+    ],
+    "contact": "Melde ein Problem zur Barrierefreiheit per E-Mail, ohne unnötige persönliche Informationen anzugeben."
+  },
+  "errors": {
+    "notFoundTitle": "Seite nicht gefunden",
+    "notFoundBody": "Die angeforderte Seite ist in dieser Sprache nicht vorhanden.",
+    "invalidLocale": "Diese Sprache ist nicht verfügbar.",
+    "copyFailed": "Der Text konnte nicht kopiert werden. Wähle ihn manuell aus."
+  },
+  "alt": {
+    "logo": "QtO",
+    "thoughtPath": "Illustration eines ungeordneten Gedankens, aus dem geprüfte Vorschläge werden",
+    "onDeviceProcessing": "Illustration einer unterstützten Verarbeitung, die auf dem Gerät stattfindet"
+  }
+}

@@ -1,0 +1,30 @@
+---
+import { localeCodes, localeMetadata, type Locale, type Messages, type PageKey } from '../i18n';
+import { localizedPath } from '../lib/paths';
+
+interface Props {
+  locale: Locale;
+  pageKey: PageKey;
+  messages: Messages;
+}
+
+const { locale, pageKey, messages } = Astro.props;
+---
+
+<nav class="language-nav" aria-label={messages.common.languageSelector}>
+  <ul>
+    {localeCodes.map((targetLocale) => (
+      <li>
+        <a
+          href={localizedPath(targetLocale, pageKey)}
+          lang={targetLocale}
+          dir={localeMetadata[targetLocale].direction}
+          hreflang={targetLocale}
+          aria-current={targetLocale === locale ? 'page' : undefined}
+        >
+          {localeMetadata[targetLocale].nativeLabel}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

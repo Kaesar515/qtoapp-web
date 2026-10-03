@@ -1,0 +1,44 @@
+---
+import type { Locale, Messages, PageKey } from '../i18n';
+import { siteConfig } from '../config/site';
+import { localizedPath } from '../lib/paths';
+
+interface Props {
+  locale: Locale;
+  pageKey: PageKey;
+  messages: Messages;
+}
+
+const { locale, pageKey, messages } = Astro.props;
+const groups: Array<{ label: string; pages: PageKey[] }> = [
+  { label: messages.common.footerProduct, pages: ['home', 'beta-feedback'] },
+  { label: messages.common.footerHelp, pages: ['support', 'ai-reporting'] },
+  { label: messages.common.footerLegal, pages: ['privacy', 'impressum', 'accessibility'] },
+];
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+  <div class="footer-top">
+  <a class="brand" href={localizedPath(locale, 'home')} aria-label={messages.common.brandName}><img src="/assets/brand/qto-full-logo.png" width="327" height="114" alt={messages.alt.logo} loading="lazy" /></a>
+  <nav class="footer-nav" aria-label={messages.navigation.accessibility}>
+    {groups.map((group, groupIndex) => (
+      <div class="footer-group">
+        <p class="footer-group-label" id={`footer-group-${groupIndex}`}>{group.label}</p>
+        <ul aria-labelledby={`footer-group-${groupIndex}`}>
+          {group.pages.map((targetPage) => (
+            <li>
+              <a href={localizedPath(locale, targetPage)} aria-current={targetPage === pageKey ? 'page' : undefined}>
+                {messages.navigation[targetPage]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </nav>
+  </div>
+  <div class="footer-bottom"><p><bdi>{messages.common.brandName}</bdi></p>
+  <a class="footer-contact" href={`mailto:${siteConfig.supportEmail}`}><span>{messages.navigation.support}</span><bdi dir="ltr">{siteConfig.supportEmail}</bdi></a></div>
+  </div>
+</footer>

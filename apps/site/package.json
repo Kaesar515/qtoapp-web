@@ -1,0 +1,35 @@
+{
+  "name": "qto-public-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0 <25"
+  },
+  "scripts": {
+    "dev": "node scripts/run-astro.mjs dev",
+    "check": "node scripts/run-astro.mjs check",
+    "check:content": "node scripts/check-content.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:cross-browser": "node scripts/cross-browser-smoke.mjs",
+    "test:performance": "node scripts/measure-performance.mjs",
+    "build": "node scripts/build.mjs draft",
+    "build:release": "node scripts/build.mjs production",
+    "check:output": "node scripts/check-output.mjs draft",
+    "check:output:release": "node scripts/check-output.mjs production",
+    "prepare:assets": "node scripts/prepare-assets.mjs",
+    "preview": "node scripts/run-astro.mjs preview",
+    "release:check": "node scripts/release-check.mjs"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.10",
+    "@axe-core/playwright": "4.13.0",
+    "@playwright/test": "1.63.0",
+    "@types/node": "24.13.6",
+    "astro": "7.3.3",
+    "sharp": "0.35.4",
+    "typescript": "6.0.3",
+    "vitest": "5.0.1"
+  }
+}

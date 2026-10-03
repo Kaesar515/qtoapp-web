@@ -1,0 +1,23 @@
+---
+import AliasPage from '../components/AliasPage.astro';
+import { getMessages, type PageKey } from '../i18n';
+import { bareEnglishAliases } from '../lib/routes';
+
+export function getStaticPaths() {
+  return bareEnglishAliases.map(({ alias, pageKey, target }) => ({
+    params: { alias },
+    props: { pageKey, target },
+  }));
+}
+
+interface Props {
+  pageKey: PageKey;
+  target: string;
+}
+
+const { pageKey, target } = Astro.props;
+const messages = getMessages('en');
+if (!messages) throw new Error('English dictionary is required.');
+---
+
+<AliasPage pageKey={pageKey} target={target} messages={messages} />

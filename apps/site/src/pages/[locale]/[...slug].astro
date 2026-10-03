@@ -1,0 +1,40 @@
+---
+import PageContent from '../../components/PageContent.astro';
+import { getMessages, type Locale, type PageKey } from '../../i18n';
+import { canonicalRoutes } from '../../lib/routes';
+import PageLayout from '../../layouts/PageLayout.astro';
+
+export function getStaticPaths() {
+  return canonicalRoutes.map(({ locale, pageKey, slug }) => ({
+    params: { locale, slug },
+    props: { locale, pageKey },
+  }));
+}
+
+interface Props {
+  locale: Locale;
+  pageKey: PageKey;
+}
+
+const { locale, pageKey } = Astro.props;
+const messages = getMessages(locale);
+if (!messages) throw new Error(`Missing dictionary for ${locale}`);
+
+const meta = pageKey === 'home'
+  ? messages.home.meta
+  : pageKey === 'support'
+    ? messages.support.meta
+    : pageKey === 'beta-feedback'
+      ? messages.feedback.meta
+      : pageKey === 'privacy'
+        ? messages.privacy.meta
+        : pageKey === 'impressum'
+          ? messages.impressum.meta
+          : pageKey === 'ai-reporting'
+            ? messages.aiReporting.meta
+            : messages.accessibility.meta;
+---
+
+<PageLayout locale={locale} pageKey={pageKey} messages={messages} title={meta.title} description={meta.description}>
+  <PageContent locale={locale} pageKey={pageKey} messages={messages} />
+</PageLayout>

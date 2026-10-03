@@ -1,0 +1,28 @@
+---
+import type { Messages } from '../i18n';
+interface Props { messages: Messages; }
+const { messages } = Astro.props;
+const demo = messages.home.demo;
+const sentences = demo.original.split(/(?<=[.!?؟])\s+/u);
+---
+<figure class="thought-example">
+  <div class="thought-board">
+    <div class="thought-card source-note">
+      <div class="card-top"><span class="eyebrow">{demo.originalLabel}</span><span class="note-glyph" aria-hidden="true"></span></div>
+      <p>{sentences.map((sentence, i) => <span class:list={['note-sentence', { 'note-highlight': i === sentences.length - 1 }]}>{sentence}</span>)}</p>
+    </div>
+    <svg class="thought-path" viewBox="0 0 126 170" aria-hidden="true" data-path>
+      <path class="desktop-path" pathLength="1" d="M0 85 C38 85 90 24 70 34 C40 48 50 121 94 89 Q104 82 125 85 M118 79 L125 85 L118 91"/>
+      <path class="mobile-path" pathLength="1" d="M63 1 C63 40 33 62 42 70 C75 98 85 44 60 53 C40 70 63 108 63 168 M56 160 L63 168 L70 160"/>
+    </svg>
+    <div class="thought-card result-note">
+      <div class="card-top"><span class="eyebrow accent">{demo.suggestionsLabel}</span><span class="suggestion-mark" aria-hidden="true">✦</span></div>
+      <ul class="suggestions">
+        {demo.suggestions.map((suggestion) => (
+          <li><span class="suggestion-icon" aria-hidden="true">+</span><span>{suggestion}</span></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <figcaption class="sample-caption">{demo.label}</figcaption>
+</figure>

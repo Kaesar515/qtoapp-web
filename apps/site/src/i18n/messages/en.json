@@ -1,0 +1,361 @@
+{
+  "locale": "en",
+  "common": {
+    "brandName": "QtO — Quick Thought Organizer",
+    "skipToContent": "Skip to content",
+    "languageSelector": "Choose language",
+    "currentLanguage": "Current language",
+    "illustrativeExample": "Illustrative example",
+    "emailAddress": "support@qtoapp.de",
+    "draftNotice": "Preparation draft — not approved for publication",
+    "backToHome": "Back to home",
+    "onThisPage": "On this page",
+    "footerProduct": "Product",
+    "footerHelp": "Help",
+    "footerLegal": "Trust & legal"
+  },
+  "navigation": {
+    "home": "Home",
+    "support": "Support",
+    "beta-feedback": "Beta feedback",
+    "privacy": "Privacy",
+    "impressum": "Legal notice",
+    "ai-reporting": "AI reporting",
+    "accessibility": "Accessibility"
+  },
+  "download": {
+    "unavailable": {
+      "label": "QtO for Android",
+      "status": "The Android download link will be added here."
+    },
+    "testing": {
+      "label": "Join Android testing",
+      "status": "Android testing is available through the verified invitation and may have eligibility limits."
+    },
+    "public": {
+      "label": "Get it on Google Play",
+      "status": "QtO for Android is available through the verified Google Play listing."
+    }
+  },
+  "home": {
+    "visual": {
+      "workflowLink": "How it works",
+      "featuresLink": "Features",
+      "menu": "Menu",
+      "localHeading": "Local help. Your choice.",
+      "localLabel": "LOCAL AI",
+      "faqLabel": "A few things to know",
+      "closingHeading": "Your next step starts with QtO."
+    },
+    "localFlow": {
+      "deviceLabel": "ON THIS DEVICE",
+      "inputLabel": "Your note",
+      "modelLabel": "Compatible local model",
+      "reviewLabel": "You review",
+      "connectionLabel": "Connections only when needed",
+      "connections": [
+        "Model download",
+        "Optional voice fallback",
+        "Confirmed AI report"
+      ],
+      "caption": "Your note stays on the device while a compatible local model prepares suggestions for you to review."
+    },
+    "branching": {
+      "eyebrow": "One thought, clear destinations",
+      "heading": "Keep each next step where it belongs.",
+      "intro": "QtO can separate a rough note into suggestions for a task, a refined note, or a routine. You choose what to add.",
+      "sourceLabel": "Rough note",
+      "source": "Pick up the parcel tomorrow. I want a quieter morning. Stretch after breakfast.",
+      "playLabel": "Show the flow",
+      "destinations": [
+        {
+          "label": "Task",
+          "title": "Pick up the parcel tomorrow",
+          "body": "Add as a task"
+        },
+        {
+          "label": "Refined note",
+          "title": "I want a quieter morning",
+          "body": "Keep in the note"
+        },
+        {
+          "label": "Routine",
+          "title": "Stretch after breakfast",
+          "body": "Add as a routine"
+        }
+      ],
+      "replayLabel": "Replay the flow"
+    },
+    "meta": {
+      "title": "QtO — Write it messy. Make it clear.",
+      "description": "Capture thoughts, organize notes, and review suggested tasks and routines in QtO for Android."
+    },
+    "eyebrow": "Notes that can become action",
+    "heading": "Write it messy. QtO makes it clear.",
+    "intro": "Write freely. QtO keeps notes together and offers tasks or routines for you to review before adding anything.",
+    "workflowHeading": "From a rough thought to a clear next step.",
+    "workflow": [
+      {
+        "title": "Capture",
+        "body": "Write the thought as it comes."
+      },
+      {
+        "title": "Refine",
+        "body": "With a compatible model installed, QtO can help organize the note on your device."
+      },
+      {
+        "title": "Review",
+        "body": "Compare the original and refined note, inspect suggestions, and edit or dismiss them."
+      },
+      {
+        "title": "Apply",
+        "body": "Add only the tasks, routines, labels, or events you choose."
+      }
+    ],
+    "boundaries": [
+      {
+        "title": "Capture first",
+        "body": "Put the thought into a note without organizing every detail first."
+      },
+      {
+        "title": "Review before acting",
+        "body": "Keep control of AI suggestions and decide what becomes a task."
+      },
+      {
+        "title": "Local AI, when you choose it",
+        "body": "With a compatible model installed, supported AI suggestions are prepared on your device. You review them before adding anything."
+      },
+      {
+        "title": "Back up when you choose",
+        "body": "Create a manual backup or export and keep it in a place you trust. Exported copies are outside the app's protection."
+      }
+    ],
+    "featuresHeading": "Your thoughts, with clear boundaries.",
+    "features": [
+      {
+        "title": "Notes, tasks, and routines together",
+        "body": "Keep the thought and the next action in the same app."
+      },
+      {
+        "title": "Selected-image text extraction",
+        "body": "Choose an image in the app and extract readable text. Results depend on the image and should be checked."
+      },
+      {
+        "title": "Reminders for planned work",
+        "body": "Set reminders for tasks and routines. Delivery depends on notification permission and device behavior."
+      },
+      {
+        "title": "Voice with a clear boundary",
+        "body": "QtO checks for on-device speech recognition. If unavailable, the configured system provider may process audio online only after consent."
+      }
+    ],
+    "faqHeading": "Questions, answered clearly.",
+    "faq": [
+      {
+        "question": "Does QtO need the Internet?",
+        "answer": "Notes and supported AI processing stay on the device. Installing a model needs the Internet. A consented system voice provider or a confirmed AI report may also use it."
+      },
+      {
+        "question": "Does QtO apply AI suggestions automatically?",
+        "answer": "The reviewed flow lets you select, edit, or dismiss suggestions before applying them."
+      },
+      {
+        "question": "Is a model included with the app?",
+        "answer": "The inspected source does not bundle a model. A compatible model must be installed before supported AI features can run."
+      },
+      {
+        "question": "Can I back up my data?",
+        "answer": "Yes. QtO includes manual backup, restore, save-copy, and share actions. Store exported copies carefully because they are outside the app's protection."
+      }
+    ],
+    "demo": {
+      "label": "Illustrative example",
+      "originalLabel": "Original note",
+      "original": "Buy coffee tomorrow. Send the draft on Friday. Walk after lunch.",
+      "refinedLabel": "Refined note",
+      "refined": "Plan the coffee purchase, send the draft Friday, and schedule a walk after lunch.",
+      "suggestionsLabel": "Suggestions to review",
+      "suggestions": [
+        "Task: Buy coffee tomorrow",
+        "Task: Send the draft on Friday",
+        "Routine: Walk after lunch"
+      ],
+      "confirm": "Add selected",
+      "confirmed": "Selected examples added in this demonstration.",
+      "reset": "Reset example",
+      "workflowOriginal": "Book a dentist appointment next week. Read before bed.",
+      "workflowRefined": "Dentist appointment next week. Read before bed.",
+      "workflowSuggestions": [
+        "Task: Book a dentist appointment next week",
+        "Routine: Read before bed"
+      ]
+    },
+    "preview": {
+      "eyebrow": "A look inside QtO",
+      "notesLabel": "Notes",
+      "note": "A quiet place for the ideas I want to keep.",
+      "caption": "Illustrative interface based on QtO’s Notes-centered navigation; not an app screenshot.",
+      "navigationLabel": "Illustrative app navigation",
+      "tabs": [
+        "AI Inbox",
+        "Tasks",
+        "Notes",
+        "Routine",
+        "Stats"
+      ],
+      "androidNav": "Android",
+      "closingPayoff": "Your thoughts have a place. The next step remains yours."
+    }
+  },
+  "support": {
+    "meta": {
+      "title": "QtO Support",
+      "description": "Get privacy-aware help with QtO for Android."
+    },
+    "heading": "How can we help?",
+    "intro": "Describe what happened using sample content and include the visible status and steps when useful.",
+    "privacyWarning": "Do not send passwords, personal notes, full chat history, backups, identity documents, or model files.",
+    "contactLabel": "Email support",
+    "topics": [
+      {
+        "title": "Model downloads",
+        "body": "Model files can be large. Check free storage, connection, and the visible in-app state. Do not clear app storage as a first step because that can lose data."
+      },
+      {
+        "title": "Voice",
+        "body": "On-device recognition depends on the available speech service. An Internet-capable fallback requires disclosure and consent. Typed input remains available."
+      },
+      {
+        "title": "Backups",
+        "body": "Automatic Android backup is disabled in the current policy. Manual exports require your action and safe storage."
+      },
+      {
+        "title": "AI responses",
+        "body": "Local AI can be wrong. Review output and suggestions before relying on them."
+      },
+      {
+        "title": "Reminders and battery",
+        "body": "Check notification permission and the app's current instructions. Device settings may affect reminder delivery."
+      }
+    ]
+  },
+  "feedback": {
+    "meta": {
+      "title": "QtO Beta Feedback",
+      "description": "Send ordinary beta feedback using a privacy-aware template."
+    },
+    "heading": "Help improve QtO.",
+    "intro": "Copy the template, fill in only what you are comfortable sharing, and email it to support. This page sends nothing automatically.",
+    "privacyWarning": "Screenshots are optional. Use sample content and remove private details. Use the separate in-app Report action for problematic AI output when that service is available.",
+    "template": "QtO version/build:\nPhone and Android version:\nProblem category:\n\nWhat I did:\n1.\n2.\n3.\n\nWhat I expected:\n\nWhat actually happened:\n\nHow often:\nDoes restarting QtO change it?\nPrivacy-safe screenshot or video attached?",
+    "copyAction": "Copy template",
+    "emailAction": "Open email app",
+    "copiedStatus": "Template copied.",
+    "copyFailedStatus": "Copy failed. Select and copy the visible template manually.",
+    "nextStep": "Your email app opens a draft. Review it before you decide to send."
+  },
+  "privacy": {
+    "meta": {
+      "title": "QtO Privacy Preparation",
+      "description": "Preparation draft covering app, website, email, and optional reporting data."
+    },
+    "heading": "Privacy",
+    "draftNotice": "This is a preparation draft. Operator, processor, retention, legal, and effective-date details still require approval.",
+    "intro": "The final policy must match the released app and deployed website. It must not claim that an unverified service is live.",
+    "sections": [
+      {
+        "title": "App data",
+        "body": "Notes and app records are designed to stay on the device. Confirm exact release behavior before publication."
+      },
+      {
+        "title": "Models and optional connections",
+        "body": "Model downloads need a connection. A consented system voice fallback may process audio online."
+      },
+      {
+        "title": "Images and exports",
+        "body": "Selected-image text extraction works on images you choose. Manual exports leave the app's protection when saved or shared."
+      },
+      {
+        "title": "AI reporting",
+        "body": "A user-confirmed report may use a separate online service only when a configured release and live receiver are verified."
+      },
+      {
+        "title": "Website and support",
+        "body": "Hosting may process network logs. Support email sends information to the selected mail providers and recipients."
+      },
+      {
+        "title": "Your choices and contact",
+        "body": "Final retention, rights, deletion, processors, contact details, and effective date remain to be approved."
+      }
+    ]
+  },
+  "impressum": {
+    "meta": {
+      "title": "QtO Legal Notice Preparation",
+      "description": "Preparation draft for the QtO legal provider notice."
+    },
+    "heading": "Legal notice",
+    "draftNotice": "This page is incomplete and not approved for publication.",
+    "body": "Known draft facts: Ali Ajib and support@qtoapp.de. The publishable address, legal status, and any applicable registration or tax details are unresolved and must not be invented.",
+    "contactLabel": "Contact"
+  },
+  "aiReporting": {
+    "meta": {
+      "title": "Reporting an AI Response in QtO",
+      "description": "Learn about QtO's conditional in-app AI-output reporting flow."
+    },
+    "heading": "Reporting an AI response",
+    "intro": "The app has a separate action for selected AI responses. It shows a preview and asks you to confirm before sending. This website does not collect reports.",
+    "status": "Sending AI reports is not available at this time. For ordinary problems, use Support.",
+    "details": [
+      {
+        "title": "You decide",
+        "body": "In the app, you choose the response, review the preview, and confirm before anything is sent."
+      },
+      {
+        "title": "This website",
+        "body": "There is no report form or upload here. Use the in-app action if it becomes available."
+      }
+    ],
+    "action": "Get ordinary support"
+  },
+  "accessibility": {
+    "meta": {
+      "title": "QtO Website Accessibility Preparation",
+      "description": "Preparation draft for the QtO website accessibility statement."
+    },
+    "heading": "Accessibility",
+    "draftNotice": "Local draft. Final accessibility review, including manual zoom and device checks, is still pending.",
+    "intro": "The website is designed for keyboard use, different screen sizes, reduced motion, and four languages. Tell us if something is difficult to use.",
+    "items": [
+      {
+        "title": "Keyboard",
+        "body": "The main navigation, menus, example, and feedback controls can be used with a keyboard and visible focus."
+      },
+      {
+        "title": "Reading and zoom",
+        "body": "Layouts have been checked at small and wide screen sizes. Manual browser-zoom review is still pending."
+      },
+      {
+        "title": "Motion",
+        "body": "The site respects reduced-motion settings and keeps information available without animation."
+      },
+      {
+        "title": "Languages",
+        "body": "The site is available in English, German, Arabic, and Russian, with right-to-left layout for Arabic."
+      }
+    ],
+    "contact": "Report an accessibility problem by email without including unnecessary personal information."
+  },
+  "errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The requested page does not exist in this language.",
+    "invalidLocale": "This language is not available.",
+    "copyFailed": "The text could not be copied. Select it manually."
+  },
+  "alt": {
+    "logo": "QtO",
+    "thoughtPath": "Illustration of a rough thought becoming reviewed suggestions",
+    "onDeviceProcessing": "Illustration showing supported processing taking place on the device"
+  }
+}

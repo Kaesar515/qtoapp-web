@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="title description">
+  <title id="title">QtO Thought Path illustration</title>
+  <desc id="description">A rough note is connected by an amber path to reviewed suggestion cards.</desc>
+  <rect width="1200" height="660" rx="42" fill="#101114"/>
+  <rect x="74" y="108" width="390" height="420" rx="28" fill="#16181c" stroke="#2a2d33" stroke-width="2"/>
+  <circle cx="118" cy="153" r="8" fill="#ffb100"/>
+  <rect x="145" y="143" width="178" height="20" rx="10" fill="#f4e2bf" opacity=".92"/>
+  <rect x="112" y="218" width="282" height="15" rx="8" fill="#a9afba" opacity=".72"/>
+  <rect x="112" y="256" width="310" height="15" rx="8" fill="#a9afba" opacity=".52"/>
+  <rect x="112" y="294" width="246" height="15" rx="8" fill="#a9afba" opacity=".62"/>
+  <rect x="112" y="362" width="304" height="15" rx="8" fill="#a9afba" opacity=".42"/>
+  <rect x="112" y="400" width="214" height="15" rx="8" fill="#a9afba" opacity=".56"/>
+  <path d="M468 332 C548 332 526 198 620 198 C696 198 666 138 742 138" fill="none" stroke="#ffb100" stroke-width="8" stroke-linecap="round"/>
+  <path d="M468 332 C552 332 544 332 630 332 C698 332 686 332 742 332" fill="none" stroke="#ffb100" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+  <path d="M468 332 C548 332 526 466 620 466 C696 466 666 526 742 526" fill="none" stroke="#ffb100" stroke-width="8" stroke-linecap="round" opacity=".45"/>
+  <circle cx="468" cy="332" r="14" fill="#ffb100"/>
+  <g fill="#16181c" stroke="#2a2d33" stroke-width="2"><rect x="742" y="74" width="384" height="170" rx="24"/><rect x="742" y="247" width="384" height="170" rx="24"/><rect x="742" y="420" width="384" height="170" rx="24"/></g>
+  <g fill="#ffb100"><circle cx="790" cy="124" r="9"/><circle cx="790" cy="297" r="9"/><circle cx="790" cy="470" r="9"/></g>
+  <g fill="#f7f5f1" opacity=".88"><rect x="820" y="113" width="172" height="18" rx="9"/><rect x="820" y="286" width="198" height="18" rx="9"/><rect x="820" y="459" width="150" height="18" rx="9"/></g>
+  <g fill="#a9afba" opacity=".56"><rect x="790" y="164" width="270" height="13" rx="7"/><rect x="790" y="195" width="226" height="13" rx="7"/><rect x="790" y="337" width="286" height="13" rx="7"/><rect x="790" y="368" width="212" height="13" rx="7"/><rect x="790" y="510" width="250" height="13" rx="7"/><rect x="790" y="541" width="290" height="13" rx="7"/></g>
+</svg>

@@ -1,0 +1,17 @@
+---
+import type { Locale, Messages, PageKey } from '../i18n';
+import HomePage from './HomePage.astro';
+import InformationPage from './InformationPage.astro';
+
+interface Props {
+  locale: Locale;
+  pageKey: PageKey;
+  messages: Messages;
+}
+
+const { locale, pageKey, messages } = Astro.props;
+---
+
+{pageKey === 'home'
+  ? <HomePage locale={locale} messages={messages} />
+  : <InformationPage locale={locale} pageKey={pageKey} messages={messages} />}

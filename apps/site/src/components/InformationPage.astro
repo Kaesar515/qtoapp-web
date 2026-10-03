@@ -1,0 +1,54 @@
+---
+import { siteConfig } from '../config/site';
+import type { Locale, Messages, PageKey } from '../i18n';
+import { feedbackMailto } from '../lib/feedback';
+import { localizedPath } from '../lib/paths';
+import SectionIndex from './SectionIndex.astro';
+
+interface Props { locale: Locale; pageKey: PageKey; messages: Messages; }
+const { locale, pageKey, messages } = Astro.props;
+const email = siteConfig.supportEmail;
+const feedbackHref = feedbackMailto(email, locale, messages.feedback.template);
+const supportSections = messages.support.topics.map((section, index) => ({ ...section, id: `section-${index + 1}` }));
+const privacySections = messages.privacy.sections.map((section, index) => ({ ...section, id: `section-${index + 1}` }));
+const reportingSections = messages.aiReporting.details.map((section, index) => ({ ...section, id: `section-${index + 1}` }));
+const accessibilitySections = messages.accessibility.items.map((section, index) => ({ ...section, id: `section-${index + 1}` }));
+const feedbackParts = messages.feedback.template.split('\n\n');
+const feedbackGroups = [feedbackParts[0], feedbackParts[1], `${feedbackParts[2]}\n\n${feedbackParts[3]}`, feedbackParts[4]];
+---
+
+{pageKey === 'support' ? (
+  <article class="info-page" id="support">
+    <h1>{messages.support.heading}</h1><p class="info-lead">{messages.support.intro}</p>
+    <div class="support-quick"><p>{messages.support.privacyWarning}</p><div class="support-contact"><a class="button" href={`mailto:${email}`}>{messages.support.contactLabel}</a><a href={`mailto:${email}`}><bdi dir="ltr">{email}</bdi></a></div></div>
+    <div class="info-sections">{supportSections.map((topic) => <section id={topic.id}><h2>{topic.title}</h2><p>{topic.body}</p></section>)}</div>
+  </article>
+) : pageKey === 'beta-feedback' ? (
+  <article class="info-page" data-feedback>
+    <h1>{messages.feedback.heading}</h1><p>{messages.feedback.intro}</p>
+    <p class="draft-notice">{messages.feedback.privacyWarning}</p>
+    <div class="feedback-template" tabindex="0" data-feedback-template data-feedback-text={messages.feedback.template}>{feedbackGroups.map((group, index) => <div class="feedback-template-group"><span aria-hidden="true">0{index + 1}</span><pre>{group}</pre></div>)}</div>
+    <div class="feedback-action-group"><div class="feedback-actions"><button class="button" type="button" data-copy-feedback data-success={messages.feedback.copiedStatus} data-failure={messages.feedback.copyFailedStatus}>{messages.feedback.copyAction}</button><a class="button secondary" href={feedbackHref}>{messages.feedback.emailAction}</a></div>
+      <p class="feedback-status" role="status" aria-live="polite" data-feedback-status></p>
+      <p class="feedback-contact"><a href={`mailto:${email}`}><bdi dir="ltr">{email}</bdi></a></p>
+      <p class="feedback-next-step">{messages.feedback.nextStep}</p>
+    </div>
+  </article>
+) : pageKey === 'privacy' ? (
+  <article class="info-page"><h1>{messages.privacy.heading}</h1><p class="draft-notice">{messages.privacy.draftNotice}</p><p class="info-lead">{messages.privacy.intro}</p>
+    <SectionIndex label={messages.common.onThisPage} sections={privacySections} />
+    <div class="info-sections">{privacySections.map((section) => <section id={section.id}><h2>{section.title}</h2><p>{section.body}</p></section>)}</div>
+  </article>
+) : pageKey === 'impressum' ? (
+  <article class="info-page"><h1>{messages.impressum.heading}</h1><p class="draft-notice">{messages.impressum.draftNotice}</p><p>{messages.impressum.body}</p><h2>{messages.impressum.contactLabel}</h2><p><a href={`mailto:${email}`}><bdi dir="ltr">{email}</bdi></a></p></article>
+) : pageKey === 'ai-reporting' ? (
+  <article class="info-page"><h1>{messages.aiReporting.heading}</h1><p class="info-lead">{messages.aiReporting.intro}</p><p class="draft-notice">{messages.aiReporting.status}</p>
+    <div class="info-sections">{reportingSections.map((detail) => <section id={detail.id}><h2>{detail.title}</h2><p>{detail.body}</p></section>)}</div>
+    <p><a class="button" href={localizedPath(locale, 'support')}>{messages.aiReporting.action}</a></p>
+  </article>
+) : (
+  <article class="info-page"><h1>{messages.accessibility.heading}</h1><p class="draft-notice">{messages.accessibility.draftNotice}</p><p class="info-lead">{messages.accessibility.intro}</p>
+    <div class="info-sections">{accessibilitySections.map((item) => <section id={item.id}><h2>{item.title}</h2><p>{item.body}</p></section>)}</div>
+    <p>{messages.accessibility.contact}</p><p><a href={`mailto:${email}`}><bdi dir="ltr">{email}</bdi></a></p>
+  </article>
+)}

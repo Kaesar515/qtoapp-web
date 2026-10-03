@@ -1,0 +1,50 @@
+/* Elements are readable before JS and if IntersectionObserver fails. */
+.button { transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease; }
+.button:not(:disabled):hover { transform: translateY(-1px); }
+@keyframes qto-entry {
+  from { transform: translateY(12px); }
+  to { transform: translateY(0); }
+}
+@keyframes qto-path {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes qto-panel {
+  from { transform: translateY(6px); }
+  to { transform: translateY(0); }
+}
+@keyframes qto-branch-card {
+  from { transform: translateY(14px); }
+  to { transform: translateY(0); }
+}
+@keyframes qto-local-step {
+  from { transform: translateY(8px); }
+  to { transform: translateY(0); }
+}
+@keyframes qto-source-pulse {
+  0%, 100% { border-color: var(--color-border); }
+  45% { border-color: var(--color-accent); }
+}
+@keyframes qto-branch-line {
+  from { opacity: .18; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-intro { animation: qto-entry 620ms var(--ease-out) both; }
+  [data-reveal].is-visible { animation: qto-entry 560ms var(--ease-out) both; }
+  [data-path].is-visible path { stroke-dasharray: 1; animation: qto-path 900ms var(--ease-out) both; }
+  .demo-panel.is-changing { animation: qto-panel 360ms var(--ease-out); }
+  .local-art.is-visible .local-node { animation: qto-local-step 480ms var(--ease-out) both; }
+  .local-art.is-visible .local-model { animation-delay: 120ms; }
+  .local-art.is-visible .local-review { animation-delay: 240ms; }
+  .branch-story.is-playing .branch-source { animation: qto-source-pulse 820ms var(--ease-out); }
+  .branch-story.is-playing .branch-connectors path { animation: qto-branch-line 780ms var(--ease-out) 140ms both; }
+  .branch-story.is-playing .branch-card { animation: qto-branch-card 520ms var(--ease-out) calc(520ms + var(--branch-order) * 100ms) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .source-note, html[dir="rtl"] .source-note { transform: none; }
+  .button:not(:disabled):hover { transform: none; }
+  [data-path] path { stroke-dashoffset: 0; }
+  .branch-connectors path { stroke-dashoffset: 0; }
+}

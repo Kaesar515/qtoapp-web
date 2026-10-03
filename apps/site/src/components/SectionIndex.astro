@@ -1,0 +1,16 @@
+---
+interface SectionLink { id: string; title: string; }
+interface Props { label: string; sections: SectionLink[]; }
+const { label, sections } = Astro.props;
+---
+
+{sections.length >= 3 && (
+  <nav class="info-index" aria-label={label}>
+    <span class="eyebrow accent">{label}</span>
+    <ol>
+      {sections.map((section, index) => (
+        <li><a href={`#${section.id}`}><span aria-hidden="true">0{index + 1}</span>{section.title}</a></li>
+      ))}
+    </ol>
+  </nav>
+)}

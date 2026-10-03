@@ -1,0 +1,18 @@
+---
+import PageContent from '../components/PageContent.astro';
+import { getMessages } from '../i18n';
+import PageLayout from '../layouts/PageLayout.astro';
+
+const messages = getMessages('en');
+if (!messages) throw new Error('English dictionary is required.');
+---
+
+<PageLayout
+  locale="en"
+  pageKey="home"
+  messages={messages}
+  title={messages.home.meta.title}
+  description={messages.home.meta.description}
+>
+  <PageContent locale="en" pageKey="home" messages={messages} />
+</PageLayout>

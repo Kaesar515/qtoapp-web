@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "publicationState": "prelaunch",
+  "approval": { "approved": true, "date": "2026-09-20", "evidence": "fixture-approval" },
+  "copy": {
+    "en": { "approved": true, "date": "2026-09-20", "evidence": "fixture-en" },
+    "de": { "approved": true, "date": "2026-09-20", "evidence": "fixture-de" },
+    "ar": { "approved": true, "date": "2026-09-20", "evidence": "fixture-ar" },
+    "ru": { "approved": true, "date": "2026-09-20", "evidence": "fixture-ru" }
+  },
+  "legal": { "approved": true, "publicIdentityComplete": true, "date": "2026-09-20", "evidence": "fixture-legal" },
+  "mailbox": { "verified": true, "date": "2026-09-20", "evidence": "fixture-mailbox" },
+  "features": { "approved": true, "date": "2026-09-20", "evidence": "fixture-features" },
+  "assets": { "approved": true, "date": "2026-09-20", "evidence": "fixture-assets" },
+  "design": { "approved": true, "date": "2026-09-20", "evidence": "fixture-design" },
+  "host": { "approved": true, "provider": "vercel", "canonicalOrigin": "https://qtoapp.de", "date": "2026-09-20", "evidence": "fixture-host" },
+  "android": { "status": "unavailable", "date": "2026-09-20", "evidence": "fixture-android-status" }
+}

@@ -1,0 +1,26 @@
+---
+import type { Messages } from '../i18n';
+interface Props { messages: Messages; }
+const { messages } = Astro.props;
+const { home } = messages;
+---
+<section class="product-preview section wrap" aria-labelledby="product-preview-title" data-reveal>
+  <div class="product-preview-copy">
+    <p class="eyebrow accent">{home.preview.eyebrow}</p>
+    <h2 id="product-preview-title">{home.featuresHeading}</h2>
+    <p>{home.features[0].body}</p>
+    <p class="preview-caption">{home.preview.caption}</p>
+  </div>
+  <figure class="app-preview">
+    <div class="app-preview-screen">
+      <div class="app-preview-top"><span class="app-preview-wordmark" dir="ltr">QtO</span><span aria-hidden="true">⋯</span></div>
+      <div class="app-preview-title"><span class="eyebrow accent">{home.preview.notesLabel}</span><span class="app-preview-add" aria-hidden="true">+</span></div>
+      <article class="app-preview-note"><span class="app-preview-note-mark" aria-hidden="true"></span><p>{home.preview.note}</p><span class="app-preview-note-tail" aria-hidden="true">↗</span></article>
+      <div class="app-preview-placeholders" aria-hidden="true"><span></span><span></span></div>
+      <div class="app-preview-nav" role="group" aria-label={home.preview.navigationLabel}>
+        {home.preview.tabs.map((tab, index) => <span class:list={{ 'current-tab': index === 2 }}>{tab}</span>)}
+      </div>
+    </div>
+    <figcaption>{home.preview.caption}</figcaption>
+  </figure>
+</section>
