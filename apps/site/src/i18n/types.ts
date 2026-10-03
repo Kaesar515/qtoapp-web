@@ -39,7 +39,6 @@ export interface Messages {
     currentLanguage: string;
     illustrativeExample: string;
     emailAddress: string;
-    draftNotice: string;
     backToHome: string;
     onThisPage: string;
     footerProduct: string;
@@ -141,14 +140,12 @@ export interface Messages {
   privacy: {
     meta: MetaCopy;
     heading: string;
-    draftNotice: string;
     intro: string;
     sections: TitledBody[];
   };
   impressum: {
     meta: MetaCopy;
     heading: string;
-    draftNotice: string;
     body: string;
     contactLabel: string;
   };
@@ -156,14 +153,12 @@ export interface Messages {
     meta: MetaCopy;
     heading: string;
     intro: string;
-    status: string;
     details: TitledBody[];
     action: string;
   };
   accessibility: {
     meta: MetaCopy;
     heading: string;
-    draftNotice: string;
     intro: string;
     items: TitledBody[];
     contact: string;

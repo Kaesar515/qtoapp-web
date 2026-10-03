@@ -65,7 +65,8 @@ test('current Android state remains local and honest', async ({ page }) => {
   await expect(page.locator('.hero-actions .button')).toHaveAttribute('href', '#download');
   await expect(page.locator('.closing .android-status')).toContainText('QtO for Android');
   await expect(page.locator('.closing-actions .text-link')).toHaveAttribute('href', '/en/support/');
-  await expect(page.locator('body')).toContainText('The Android download link will be added here.');
+  await expect(page.locator('.closing .availability')).toContainText('Capture thoughts. Review suggestions.');
+  await expect(page.locator('.closing a.button')).toHaveCount(0);
   await expect(page.locator('a[href*="play.google.com"]')).toHaveCount(0);
 });
 

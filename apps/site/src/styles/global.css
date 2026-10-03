@@ -219,7 +219,7 @@ details[open] .disclosure-mark::after { transform: none; }
 .info-page a, .not-found a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 5px; }
 .info-page a.button, .info-page a.button:visited { color: var(--color-bg); text-decoration: none; }
 .info-page a.button.secondary, .info-page a.button.secondary:visited { color: var(--color-text); }
-.info-page .draft-notice { color: var(--color-muted); border-inline-start: 2px solid var(--color-accent); padding-inline-start: 22px; }
+.info-page .info-guidance { color: var(--color-muted); border-inline-start: 2px solid var(--color-accent); padding-inline-start: 22px; }
 .info-page .info-lead { color: var(--color-warm); font-size: 20px; line-height: 1.75; }
 .info-page .support-quick { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-block: 30px 42px; padding: 20px 24px; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface); }
 .info-page .support-quick p { flex: 1; min-width: 200px; margin: 0; color: var(--color-muted); font-size: 14px; }

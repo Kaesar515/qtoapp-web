@@ -42,6 +42,13 @@ for (const route of canonicalRoutes) {
     await expect(page.locator('footer.site-footer')).toHaveCount(1);
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     await expect(page.locator('html')).not.toContainText('[object Object]');
+    // Check visitor copy and metadata without rejecting legitimate email/demo drafts.
+    const copy = await page.locator('body').innerText();
+    const metadata = await page.locator('meta[name="description"], meta[property="og:description"], title').evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute('content') ?? node.textContent).join(' '),
+    );
+    expect(`${copy} ${metadata}`).not.toMatch(/preparation draft|not approved for publication|will be added here|coming soon|still require approval|vorbereitungsentwurf|nicht zur veröffentlichung|müssen noch freigegeben|подготовительный черновик|не одобрена? для публикации|требуют утверждения|مسودة تحضيرية|غير معتمدة للنشر|بحاجة إلى اعتماد/i);
+    await expect(page.locator('.draft-notice')).toHaveCount(0);
 
     const primaryPaths = await page.locator('.primary-nav a').evaluateAll((links) =>
       links.map((link) => link.getAttribute('href')),

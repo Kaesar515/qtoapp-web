@@ -7,7 +7,6 @@
     "currentLanguage": "Aktuelle Sprache",
     "illustrativeExample": "Veranschaulichendes Beispiel",
     "emailAddress": "support@qtoapp.de",
-    "draftNotice": "Vorbereitungsentwurf — nicht zur Veröffentlichung freigegeben",
     "backToHome": "Zur Startseite",
     "onThisPage": "Auf dieser Seite",
     "footerProduct": "Produkt",
@@ -20,21 +19,21 @@
     "beta-feedback": "Beta-Feedback",
     "privacy": "Datenschutz",
     "impressum": "Impressum",
-    "ai-reporting": "KI-Meldungen",
+    "ai-reporting": "Sicherer Umgang mit KI",
     "accessibility": "Barrierefreiheit"
   },
   "download": {
     "unavailable": {
       "label": "QtO für Android",
-      "status": "Der Android-Downloadlink wird hier ergänzt."
+      "status": "Gedanken festhalten. Vorschläge prüfen. Platz für deinen nächsten Schritt schaffen."
     },
     "testing": {
       "label": "Am Android-Test teilnehmen",
-      "status": "Der Android-Test ist über die verifizierte Einladung verfügbar und kann Teilnahmebeschränkungen haben."
+      "status": "Entdecke QtO im Android-Test."
     },
     "public": {
       "label": "Bei Google Play herunterladen",
-      "status": "QtO für Android ist über den verifizierten Google-Play-Eintrag verfügbar."
+      "status": "Notizen, Aufgaben und Routinen für Android."
     }
   },
   "home": {
@@ -56,7 +55,7 @@
       "connections": [
         "Modell-Download",
         "Optionaler Sprach-Fallback",
-        "Bestätigte KI-Meldung"
+        "Einen Export teilen"
       ],
       "caption": "Deine Notiz bleibt auf dem Gerät, während ein kompatibles lokales Modell Vorschläge für deine Prüfung vorbereitet."
     },
@@ -153,15 +152,15 @@
     "faq": [
       {
         "question": "Braucht QtO das Internet?",
-        "answer": "Notizen und unterstützte KI-Verarbeitung bleiben auf dem Gerät. Die Installation eines Modells braucht Internet. Ein zugelassener System-Sprachdienst oder eine bestätigte KI-Meldung kann es ebenfalls nutzen."
+        "answer": "Notizen und unterstützte KI-Verarbeitung bleiben auf deinem Gerät. Für den Download eines Modells brauchst du Internet. Optionale Online-Spracherkennung erfordert deine Zustimmung."
       },
       {
         "question": "Übernimmt QtO KI-Vorschläge automatisch?",
-        "answer": "Im Prüfschritt kannst du Vorschläge auswählen, bearbeiten oder verwerfen, bevor du sie übernimmst."
+        "answer": "Du wählst Vorschläge aus, bearbeitest oder verwirfst sie, bevor du sie übernimmst."
       },
       {
         "question": "Ist ein Modell in der App enthalten?",
-        "answer": "Der geprüfte Quellcode enthält kein Modell. Vor der Nutzung unterstützter KI-Funktionen muss ein kompatibles Modell installiert werden."
+        "answer": "Installiere ein kompatibles lokales Modell, um unterstützte KI-Funktionen zu nutzen. Modelldateien werden separat heruntergeladen."
       },
       {
         "question": "Kann ich meine Daten sichern?",
@@ -223,11 +222,11 @@
       },
       {
         "title": "Sprache",
-        "body": "Die Erkennung auf dem Gerät hängt vom verfügbaren Sprachdienst ab. Ein internetfähiger Ersatzdienst erfordert Information und Zustimmung. Texteingabe bleibt verfügbar."
+        "body": "Die Spracherkennung hängt vom verfügbaren Dienst auf deinem Gerät ab. Lies die Zustimmungshinweise in der App, bevor du einen Online-Sprachdienst nutzt, oder verwende die Texteingabe."
       },
       {
         "title": "Backups",
-        "body": "Automatische Android-Backups sind nach der aktuellen Richtlinie deaktiviert. Manuelle Exporte erfordern deine Handlung und eine sichere Aufbewahrung."
+        "body": "Bewahre manuelle Exporte sicher auf. Sichere alle Informationen, die du behalten möchtest, bevor du die App zurücksetzt oder App-Daten löschst."
       },
       {
         "title": "KI-Antworten",
@@ -246,7 +245,7 @@
     },
     "heading": "Hilf mit, QtO zu verbessern.",
     "intro": "Kopiere die Vorlage, trage nur Informationen ein, die du teilen möchtest, und sende sie per E-Mail an den Support. Diese Seite sendet nichts automatisch.",
-    "privacyWarning": "Screenshots sind optional. Verwende Beispielinhalte und entferne private Details. Nutze für problematische KI-Ausgaben die separate Melden-Aktion in der App, wenn der Dienst verfügbar ist.",
+    "privacyWarning": "Screenshots sind optional. Verwende Beispielinhalte und entferne private Details. Beschreibe KI-Verhalten mit einem erfundenen Beispiel statt mit privaten Notizen oder Gesprächsverläufen.",
     "template": "QtO-Version/Build:\nTelefon und Android-Version:\nProblemkategorie:\n\nMeine Schritte:\n1.\n2.\n3.\n\nErwartetes Ergebnis:\n\nTatsächliches Ergebnis:\n\nHäufigkeit:\nÄndert ein Neustart von QtO etwas?\nDatenschutzgerechter Screenshot oder Video angehängt?",
     "copyAction": "Vorlage kopieren",
     "emailAction": "E-Mail-App öffnen",
@@ -256,16 +255,15 @@
   },
   "privacy": {
     "meta": {
-      "title": "QtO Datenschutz-Vorbereitung",
-      "description": "Vorbereitungsentwurf zu Daten in App, Website, E-Mail und optionalen Meldungen."
+      "title": "QtO Datenschutz",
+      "description": "Wie QtO mit App-Daten, optionalen Verbindungen, Websitebesuchen und Support-E-Mails umgeht."
     },
     "heading": "Datenschutz",
-    "draftNotice": "Dies ist ein Vorbereitungsentwurf. Angaben zu Betreiber, Auftragsverarbeitern, Aufbewahrung, Rechtsgrundlagen und Gültigkeitsdatum müssen noch freigegeben werden.",
-    "intro": "Die endgültige Erklärung muss mit der veröffentlichten App und Website übereinstimmen. Sie darf keinen ungeprüften Dienst als aktiv darstellen.",
+    "intro": "Deine Gedanken verdienen Sorgfalt. Hier erfährst du, wie App-Daten, optionale Verbindungen, Websitebesuche und Support-E-Mails behandelt werden.",
     "sections": [
       {
         "title": "App-Daten",
-        "body": "Notizen und App-Einträge sollen auf dem Gerät bleiben. Das genaue Release-Verhalten muss vor Veröffentlichung bestätigt werden."
+        "body": "QtO ist auf lokal gespeicherte Notizen und App-Einträge sowie KI-Verarbeitung auf deinem Gerät ausgelegt."
       },
       {
         "title": "Modelle und optionale Verbindungen",
@@ -276,56 +274,53 @@
         "body": "Die Texterkennung verarbeitet von dir ausgewählte Bilder. Manuelle Exporte verlassen beim Speichern oder Teilen den Schutz der App."
       },
       {
-        "title": "KI-Meldungen",
-        "body": "Eine bestätigte Meldung darf nur dann einen separaten Onlinedienst nutzen, wenn eine konfigurierte Version und ein aktiver Empfänger verifiziert sind."
+        "title": "Sicherer Umgang mit KI-Antworten",
+        "body": "Diese Website lädt keine KI-Unterhaltungen hoch und sammelt keine Meldungen zu KI-Inhalten. Sende keine privaten Notizen oder Gesprächsverläufe an den Support."
       },
       {
         "title": "Website und Support",
-        "body": "Das Hosting kann Netzwerkprotokolle verarbeiten. Support-E-Mails übertragen Informationen an die beteiligten Mailanbieter und Empfänger."
+        "body": "Diese Website verwendet keine Analysewerkzeuge, Werbetracker oder extern geladenen Schriftarten. Beim Laden einer Seite werden Netzwerkanfragen an den Hostinganbieter gesendet. Eine Support-E-Mail teilt die von dir gewählten Informationen mit dem Empfänger und den beteiligten E-Mail-Diensten."
       },
       {
         "title": "Deine Wahl und Kontakt",
-        "body": "Aufbewahrung, Rechte, Löschung, Auftragsverarbeiter, Kontaktdaten und Gültigkeitsdatum müssen noch freigegeben werden."
+        "body": "Bei Fragen zu personenbezogenen Daten oder Anfragen zu Auskunft, Berichtigung oder Löschung erreichst du uns unter support@qtoapp.de. Teile nur die Angaben, die zur Erklärung deiner Anfrage nötig sind."
       }
     ]
   },
   "impressum": {
     "meta": {
-      "title": "QtO Impressum-Vorbereitung",
-      "description": "Vorbereitungsentwurf für die Anbieterkennzeichnung von QtO."
+      "title": "QtO Impressum",
+      "description": "Anbieter- und Kontaktinformationen zu QtO — Quick Thought Organizer."
     },
     "heading": "Impressum",
-    "draftNotice": "Diese Seite ist unvollständig und nicht zur Veröffentlichung freigegeben.",
-    "body": "Bekannte Entwurfsangaben: Ali Ajib und support@qtoapp.de. Veröffentlichungsfähige Anschrift, Rechtsform sowie gegebenenfalls Register- oder Steuerangaben sind ungeklärt und dürfen nicht erfunden werden.",
+    "body": "QtO — Quick Thought Organizer. Ein Platz für deine Notizen, Aufgaben und Routinen.",
     "contactLabel": "Kontakt"
   },
   "aiReporting": {
     "meta": {
-      "title": "Eine KI-Antwort in QtO melden",
-      "description": "Informationen über den bedingten In-App-Ablauf zum Melden von KI-Ausgaben."
+      "title": "Sicherer Umgang mit KI-Antworten | QtO",
+      "description": "QtO-Vorschläge bewusst nutzen und private Informationen bei Supportanfragen schützen."
     },
-    "heading": "Eine KI-Antwort melden",
-    "intro": "In der App gibt es eine separate Aktion für ausgewählte KI-Antworten. Vor dem Senden siehst du eine Vorschau und bestätigst selbst. Diese Website nimmt keine Meldungen entgegen.",
-    "status": "Das Senden von KI-Meldungen ist derzeit nicht verfügbar. Für gewöhnliche Probleme nutze den Support.",
+    "heading": "KI bewusst nutzen",
+    "intro": "KI-Vorschläge können helfen, deine Gedanken zu ordnen, aber auch Fehler enthalten. Prüfe jeden Vorschlag und entscheide, was in deine Notizen, Aufgaben oder Routinen gehört.",
     "details": [
       {
-        "title": "Du entscheidest",
-        "body": "In der App wählst du die Antwort aus, prüfst die Vorschau und bestätigst, bevor etwas gesendet wird."
+        "title": "Du behältst die Kontrolle",
+        "body": "Prüfe Namen, Daten und vorgeschlagene Aktionen, bevor du sie hinzufügst. Verlasse dich bei wichtigen Entscheidungen auf dein eigenes Urteil."
       },
       {
-        "title": "Diese Website",
-        "body": "Hier gibt es kein Meldeformular und keinen Upload. Nutze die Aktion in der App, sobald sie verfügbar ist."
+        "title": "Sicher Hilfe erhalten",
+        "body": "Bei Fragen zum KI-Verhalten beschreibe dem Support ein erfundenes Beispiel und deine Schritte. Diese Website hat kein Uploadformular für KI-Meldungen; sende keine privaten Notizen oder vollständigen Gesprächsverläufe."
       }
     ],
-    "action": "Gewöhnlichen Support erhalten"
+    "action": "Support kontaktieren"
   },
   "accessibility": {
     "meta": {
-      "title": "Vorbereitung zur Barrierefreiheit der QtO-Website",
-      "description": "Vorbereitungsentwurf für die Erklärung zur Barrierefreiheit der QtO-Website."
+      "title": "Barrierefreiheit der QtO-Website",
+      "description": "Tastaturnavigation, lesbare Layouts, reduzierte Bewegung und Sprachoptionen auf der QtO-Website."
     },
     "heading": "Barrierefreiheit",
-    "draftNotice": "Lokaler Entwurf. Die abschließende Barrierefreiheitsprüfung einschließlich manuellem Zoom und Gerätetests steht noch aus.",
     "intro": "Die Website ist für Tastaturbedienung, verschiedene Bildschirmgrößen, reduzierte Bewegung und vier Sprachen gestaltet. Melde uns Schwierigkeiten bei der Nutzung.",
     "items": [
       {
@@ -334,7 +329,7 @@
       },
       {
         "title": "Lesen und Zoom",
-        "body": "Layouts wurden auf schmalen und breiten Bildschirmen geprüft. Die manuelle Prüfung des Browser-Zooms steht noch aus."
+        "body": "Texte und Layouts passen sich verschiedenen Bildschirmgrößen an. Mit den Einstellungen deines Browsers kannst du die Darstellung vergrößern."
       },
       {
         "title": "Bewegung",

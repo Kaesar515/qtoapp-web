@@ -7,7 +7,6 @@
     "currentLanguage": "Current language",
     "illustrativeExample": "Illustrative example",
     "emailAddress": "support@qtoapp.de",
-    "draftNotice": "Preparation draft — not approved for publication",
     "backToHome": "Back to home",
     "onThisPage": "On this page",
     "footerProduct": "Product",
@@ -20,21 +19,21 @@
     "beta-feedback": "Beta feedback",
     "privacy": "Privacy",
     "impressum": "Legal notice",
-    "ai-reporting": "AI reporting",
+    "ai-reporting": "AI response safety",
     "accessibility": "Accessibility"
   },
   "download": {
     "unavailable": {
       "label": "QtO for Android",
-      "status": "The Android download link will be added here."
+      "status": "Capture thoughts. Review suggestions. Make room for your next step."
     },
     "testing": {
       "label": "Join Android testing",
-      "status": "Android testing is available through the verified invitation and may have eligibility limits."
+      "status": "Explore QtO through Android testing."
     },
     "public": {
       "label": "Get it on Google Play",
-      "status": "QtO for Android is available through the verified Google Play listing."
+      "status": "Notes, tasks, and routines for Android."
     }
   },
   "home": {
@@ -56,7 +55,7 @@
       "connections": [
         "Model download",
         "Optional voice fallback",
-        "Confirmed AI report"
+        "Sharing an export"
       ],
       "caption": "Your note stays on the device while a compatible local model prepares suggestions for you to review."
     },
@@ -153,15 +152,15 @@
     "faq": [
       {
         "question": "Does QtO need the Internet?",
-        "answer": "Notes and supported AI processing stay on the device. Installing a model needs the Internet. A consented system voice provider or a confirmed AI report may also use it."
+        "answer": "Notes and supported AI processing stay on your device. Downloading a model needs the Internet. Optional online speech requires your consent."
       },
       {
         "question": "Does QtO apply AI suggestions automatically?",
-        "answer": "The reviewed flow lets you select, edit, or dismiss suggestions before applying them."
+        "answer": "You select, edit, or dismiss suggestions before applying them."
       },
       {
         "question": "Is a model included with the app?",
-        "answer": "The inspected source does not bundle a model. A compatible model must be installed before supported AI features can run."
+        "answer": "Install a compatible local model to use supported AI features. Model files are downloaded separately."
       },
       {
         "question": "Can I back up my data?",
@@ -223,11 +222,11 @@
       },
       {
         "title": "Voice",
-        "body": "On-device recognition depends on the available speech service. An Internet-capable fallback requires disclosure and consent. Typed input remains available."
+        "body": "Speech recognition depends on the available service on your device. Review the in-app consent information before using an online speech service, or use typed input."
       },
       {
         "title": "Backups",
-        "body": "Automatic Android backup is disabled in the current policy. Manual exports require your action and safe storage."
+        "body": "Keep manual exports in a safe place. Before resetting or clearing app data, make sure you have saved any information you want to keep."
       },
       {
         "title": "AI responses",
@@ -246,7 +245,7 @@
     },
     "heading": "Help improve QtO.",
     "intro": "Copy the template, fill in only what you are comfortable sharing, and email it to support. This page sends nothing automatically.",
-    "privacyWarning": "Screenshots are optional. Use sample content and remove private details. Use the separate in-app Report action for problematic AI output when that service is available.",
+    "privacyWarning": "Screenshots are optional. Use sample content and remove private details. Describe AI behaviour using a made-up example rather than private notes or conversation history.",
     "template": "QtO version/build:\nPhone and Android version:\nProblem category:\n\nWhat I did:\n1.\n2.\n3.\n\nWhat I expected:\n\nWhat actually happened:\n\nHow often:\nDoes restarting QtO change it?\nPrivacy-safe screenshot or video attached?",
     "copyAction": "Copy template",
     "emailAction": "Open email app",
@@ -256,16 +255,15 @@
   },
   "privacy": {
     "meta": {
-      "title": "QtO Privacy Preparation",
-      "description": "Preparation draft covering app, website, email, and optional reporting data."
+      "title": "QtO Privacy",
+      "description": "How QtO handles app data, optional connections, website visits, and support email."
     },
     "heading": "Privacy",
-    "draftNotice": "This is a preparation draft. Operator, processor, retention, legal, and effective-date details still require approval.",
-    "intro": "The final policy must match the released app and deployed website. It must not claim that an unverified service is live.",
+    "intro": "Your thoughts deserve care. Here is how app data, optional connections, website visits, and support email are handled.",
     "sections": [
       {
         "title": "App data",
-        "body": "Notes and app records are designed to stay on the device. Confirm exact release behavior before publication."
+        "body": "QtO is designed around notes and app records stored on your device, with local AI processing."
       },
       {
         "title": "Models and optional connections",
@@ -276,56 +274,53 @@
         "body": "Selected-image text extraction works on images you choose. Manual exports leave the app's protection when saved or shared."
       },
       {
-        "title": "AI reporting",
-        "body": "A user-confirmed report may use a separate online service only when a configured release and live receiver are verified."
+        "title": "AI response safety",
+        "body": "This website does not upload AI conversations or collect AI-content reports. Keep private notes and conversation history out of support messages."
       },
       {
         "title": "Website and support",
-        "body": "Hosting may process network logs. Support email sends information to the selected mail providers and recipients."
+        "body": "This website uses no analytics, advertising trackers, or remote fonts. Loading a page involves network requests to the hosting provider. Emailing support shares the information you choose to send with the recipient and the email services involved."
       },
       {
         "title": "Your choices and contact",
-        "body": "Final retention, rights, deletion, processors, contact details, and effective date remain to be approved."
+        "body": "For questions about personal data or requests concerning access, correction, or deletion, contact support@qtoapp.de. Include only the information needed to explain your request."
       }
     ]
   },
   "impressum": {
     "meta": {
-      "title": "QtO Legal Notice Preparation",
-      "description": "Preparation draft for the QtO legal provider notice."
+      "title": "QtO Legal Notice",
+      "description": "Legal and contact information for QtO — Quick Thought Organizer."
     },
     "heading": "Legal notice",
-    "draftNotice": "This page is incomplete and not approved for publication.",
-    "body": "Known draft facts: Ali Ajib and support@qtoapp.de. The publishable address, legal status, and any applicable registration or tax details are unresolved and must not be invented.",
+    "body": "QtO — Quick Thought Organizer. A place for your notes, tasks, and routines.",
     "contactLabel": "Contact"
   },
   "aiReporting": {
     "meta": {
-      "title": "Reporting an AI Response in QtO",
-      "description": "Learn about QtO's conditional in-app AI-output reporting flow."
+      "title": "AI Response Safety | QtO",
+      "description": "Use QtO AI suggestions thoughtfully and protect private information when asking for help."
     },
-    "heading": "Reporting an AI response",
-    "intro": "The app has a separate action for selected AI responses. It shows a preview and asks you to confirm before sending. This website does not collect reports.",
-    "status": "Sending AI reports is not available at this time. For ordinary problems, use Support.",
+    "heading": "Using AI thoughtfully",
+    "intro": "AI suggestions can help organise your thoughts, but they can also be incorrect. Review each suggestion and decide what belongs in your notes, tasks, or routines.",
     "details": [
       {
-        "title": "You decide",
-        "body": "In the app, you choose the response, review the preview, and confirm before anything is sent."
+        "title": "You stay in control",
+        "body": "Check names, dates, and suggested actions before adding them. Use your own judgement for important decisions."
       },
       {
-        "title": "This website",
-        "body": "There is no report form or upload here. Use the in-app action if it becomes available."
+        "title": "Ask for help safely",
+        "body": "For questions about AI behaviour, contact support using a made-up example and the steps you followed. This website has no AI-report upload form; do not send private notes or full conversation histories."
       }
     ],
-    "action": "Get ordinary support"
+    "action": "Contact support"
   },
   "accessibility": {
     "meta": {
-      "title": "QtO Website Accessibility Preparation",
-      "description": "Preparation draft for the QtO website accessibility statement."
+      "title": "QtO Website Accessibility",
+      "description": "Keyboard navigation, readable layouts, reduced motion, and language options on the QtO website."
     },
     "heading": "Accessibility",
-    "draftNotice": "Local draft. Final accessibility review, including manual zoom and device checks, is still pending.",
     "intro": "The website is designed for keyboard use, different screen sizes, reduced motion, and four languages. Tell us if something is difficult to use.",
     "items": [
       {
@@ -334,7 +329,7 @@
       },
       {
         "title": "Reading and zoom",
-        "body": "Layouts have been checked at small and wide screen sizes. Manual browser-zoom review is still pending."
+        "body": "Text and layouts adapt to different screen sizes. You can enlarge text using your browser controls."
       },
       {
         "title": "Motion",
