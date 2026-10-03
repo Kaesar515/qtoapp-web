@@ -34,7 +34,7 @@ const copy = messages.home.branching;
 
   <div class="branch-destinations">
     {copy.destinations.map((destination, index) => (
-      <article class="branch-card" data-branch-card style={`--branch-order:${index}`}>
+      <article class="branch-card" data-branch-card>
         <div class="branch-card-top">
           <span class="eyebrow accent">{destination.label}</span>
           <span class="branch-number" aria-hidden="true">0{index + 1}</span>

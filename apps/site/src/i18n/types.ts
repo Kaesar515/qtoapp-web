@@ -44,6 +44,7 @@ export interface Messages {
     footerProduct: string;
     footerHelp: string;
     footerLegal: string;
+    footerNavigation: string;
   };
   navigation: Record<PageKey, string>;
   download: {

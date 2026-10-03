@@ -11,7 +11,7 @@ function hasReference(value) {
   return typeof value === 'string' && value.trim().length >= 3 && value.length <= 200;
 }
 
-export function validatePublicationEvidence(value) {
+export function validatePublicationEvidence(value, build) {
   const errors = [];
   if (!value || typeof value !== 'object' || Array.isArray(value)) return ['evidence must be a JSON object'];
   if (value.schemaVersion !== 1) errors.push('schemaVersion must equal 1');
@@ -20,6 +20,17 @@ export function validatePublicationEvidence(value) {
   if (value.approval?.approved !== true) errors.push('publication approval is missing');
   if (!isDate(value.approval?.date)) errors.push('publication approval date is invalid');
   if (!hasReference(value.approval?.evidence)) errors.push('publication approval evidence is missing');
+  if (!/^[a-f0-9]{64}$/.test(value.approval?.reviewedContentSha256 ?? '')) errors.push('reviewed content SHA-256 is missing or invalid');
+  if (!build) errors.push('actual build configuration is required');
+  else {
+    if (value.approval?.reviewedContentSha256 !== build.reviewedContentSha256) errors.push('approval does not match reviewed build content');
+    if (value.host?.canonicalOrigin !== build.canonicalOrigin) errors.push('approval does not match configured canonical origin');
+    const configured = build.androidAvailability;
+    if (value.android?.status !== configured?.status) errors.push('approval does not match configured Android status');
+    const destination = configured?.status === 'testing' ? configured.invitationUrl
+      : configured?.status === 'public' ? configured.playStoreUrl : undefined;
+    if ((value.android?.destination ?? undefined) !== destination) errors.push('approval does not match configured Android destination');
+  }
 
   for (const locale of locales) {
     const item = value.copy?.[locale];
@@ -51,6 +62,7 @@ export function validatePublicationEvidence(value) {
       let destination;
       try { destination = new URL(android.destination); } catch { /* handled below */ }
       if (destination?.protocol !== 'https:') errors.push('Android destination must use HTTPS');
+      if (destination?.username || destination?.password) errors.push('Android destination must not contain credentials');
       if (android.status === 'public' && destination?.hostname !== 'play.google.com') errors.push('public Android destination must use play.google.com');
     } else if (android.destination) {
       errors.push('unavailable Android state must not include a destination');

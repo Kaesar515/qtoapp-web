@@ -39,6 +39,9 @@
   .local-art.is-visible .local-review { animation-delay: 240ms; }
   .branch-story.is-playing .branch-source { animation: qto-source-pulse 820ms var(--ease-out); }
   .branch-story.is-playing .branch-connectors path { animation: qto-branch-line 780ms var(--ease-out) 140ms both; }
+  .branch-card:nth-child(1) { --branch-order: 0; }
+  .branch-card:nth-child(2) { --branch-order: 1; }
+  .branch-card:nth-child(3) { --branch-order: 2; }
   .branch-story.is-playing .branch-card { animation: qto-branch-card 520ms var(--ease-out) calc(520ms + var(--branch-order) * 100ms) both; }
 }
 @media (prefers-reduced-motion: reduce) {

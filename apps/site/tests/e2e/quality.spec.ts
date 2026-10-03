@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { artifactState } from '../artifact';
 
 const locales = ['en', 'de', 'ar', 'ru'] as const;
 const pages = ['', 'support', 'beta-feedback', 'privacy', 'impressum', 'ai-reporting', 'accessibility'] as const;
@@ -58,13 +59,20 @@ test('all information page structures render their complete localized arrays', a
   }
 });
 
-test('sitemap contains exactly the 28 canonical localized routes and robots blocks drafts', async ({ request }) => {
+test('sitemap and robots match the exact built release mode', async ({ request, page }) => {
+  const state = await artifactState(request);
   const sitemap = await (await request.get('/sitemap.xml')).text();
   expect((sitemap.match(/<url>/g) ?? [])).toHaveLength(28);
   for (const route of routes) expect(sitemap).toContain(`https://qtoapp.de${route}`);
   expect(sitemap).not.toContain('/beta-feedback</loc>');
   const robots = await (await request.get('/robots.txt')).text();
-  expect(robots).toBe('User-agent: *\nDisallow: /\n');
+  expect(robots).toBe(state.mode === 'draft' ? 'User-agent: *\nDisallow: /\n'
+    : 'User-agent: *\nAllow: /\nSitemap: https://qtoapp.de/sitemap.xml\n');
+  for (const route of routes) {
+    await page.goto(route);
+    if (state.mode === 'draft') await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,nofollow');
+    else await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  }
 });
 
 test('titles, descriptions and canonicals are unique across canonical routes', async ({ page }) => {

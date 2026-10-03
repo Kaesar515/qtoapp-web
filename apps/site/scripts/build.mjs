@@ -1,6 +1,8 @@
 import { spawnSync } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { siteConfig } from '../src/config/site-config.mjs';
+import { reviewedContentSha256 } from './reviewed-content.mjs';
 
 const mode = process.argv[2];
 if (mode !== 'draft' && mode !== 'production') {
@@ -26,6 +28,6 @@ const result = spawnSync(process.execPath, [astroCli, 'build'], {
 if (result.status !== 0) process.exit(result.status ?? 1);
 await writeFile(
   fileURLToPath(new URL('../dist/build-metadata.json', import.meta.url)),
-  `${JSON.stringify({ schemaVersion: 1, mode })}\n`,
+  `${JSON.stringify({ schemaVersion: 1, mode, androidAvailability: siteConfig.androidAvailability, reviewedContentSha256: await reviewedContentSha256() })}\n`,
   'utf8',
 );

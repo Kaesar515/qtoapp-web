@@ -1,6 +1,38 @@
 import { expect, test } from '@playwright/test';
+import hostPolicy from '../../vercel.json' with { type: 'json' };
 
 const locales = ['en', 'de', 'ar', 'ru'] as const;
+
+test('branch cards animate and replay under the configured security headers', async ({ page }) => {
+  const headers = Object.fromEntries(hostPolicy.headers[0]!.headers.map(({ key, value }) => [key, value]));
+  await page.route('**/*', async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, headers: { ...response.headers(), ...headers } });
+  });
+  await page.addInitScript(() => {
+    (window as any).__cspViolations = [];
+    document.addEventListener('securitypolicyviolation', (event) => {
+      (window as any).__cspViolations.push(event.violatedDirective);
+    });
+  });
+  for (const locale of locales) {
+    await page.goto(`/${locale}/`);
+    const replay = page.locator('[data-branch-play]');
+    for (let pass = 0; pass < 2; pass++) {
+      await replay.click();
+      const cards = await page.locator('[data-branch-card]').evaluateAll((elements) => elements.map((element) => {
+        const style = getComputedStyle(element);
+        return { order: style.getPropertyValue('--branch-order').trim(), animation: style.animationName, iterations: style.animationIterationCount };
+      }));
+      expect(cards.map((card) => card.order)).toEqual(['0', '1', '2']);
+      expect(cards.every((card) => card.animation.includes('qto-branch-card') && card.iterations === '1')).toBe(true);
+    }
+    expect(await page.evaluate(() => (window as any).__cspViolations)).toEqual([]);
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('[data-branch-play]')).toBeHidden();
+  expect(await page.locator('[data-branch-card]').evaluateAll((elements) => elements.map((element) => getComputedStyle(element).animationName))).toEqual(['none', 'none', 'none']);
+});
 
 test('information-page primary actions keep readable text', async ({ page }) => {
   for (const locale of locales) {

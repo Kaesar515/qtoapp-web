@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test';
+import { artifactState } from '../artifact';
+import { localeCodes } from '../../src/i18n/types';
+import { readFileSync } from 'node:fs';
 
 test('mobile menu exposes button state, Escape close and focus return', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -55,19 +58,56 @@ test('feedback mail action contains the decoded static template and no hidden us
   const url = new URL(href!);
   expect(url.protocol).toBe('mailto:');
   expect(url.pathname).toBe('support@qtoapp.de');
-  expect(url.searchParams.get('body')).toBe(template);
+  expect(url.searchParams.get('body')).toBe(template?.replace(/\r\n|\r|\n/g, '\r\n'));
+  expect(href).toContain('%20');
+  expect(href).toContain('%0D%0A');
+  expect(href).not.toContain('+');
   expect(url.searchParams.get('subject')).toContain('de');
   expect(url.searchParams.toString()).not.toMatch(/device.?id|attachment|diagnostic/i);
 });
 
-test('current Android state remains local and honest', async ({ page }) => {
-  await page.goto('/en/');
-  await expect(page.locator('.hero-actions .button')).toHaveAttribute('href', '#download');
-  await expect(page.locator('.closing .android-status')).toContainText('QtO for Android');
-  await expect(page.locator('.closing-actions .text-link')).toHaveAttribute('href', '/en/support/');
-  await expect(page.locator('.closing .availability')).toContainText('Capture thoughts. Review suggestions.');
-  await expect(page.locator('.closing a.button')).toHaveCount(0);
-  await expect(page.locator('a[href*="play.google.com"]')).toHaveCount(0);
+test('Android actions match the exact built availability in every locale', async ({ page, request }) => {
+  const { androidAvailability: android } = await artifactState(request);
+  for (const locale of localeCodes) {
+    await page.goto(`/${locale}/`);
+    const dictionary = JSON.parse(readFileSync(new URL(`../../src/i18n/messages/${locale}.json`, import.meta.url), 'utf8'));
+    const copy = dictionary.download[android.status];
+    await expect(page.locator('.closing-actions .text-link')).toHaveAttribute('href', `/${locale}/support/`);
+    await expect(page.locator('.closing .availability')).toContainText(copy.status);
+    if (android.status === 'unavailable') {
+      await expect(page.locator('.hero-actions .button')).toHaveAttribute('href', '#download');
+      await expect(page.locator('.closing .android-status')).toContainText(copy.label);
+      await expect(page.locator('.closing a.button')).toHaveCount(0);
+      await expect(page.locator('a[href*="play.google.com"]')).toHaveCount(0);
+    } else {
+      const destination = new URL(android.status === 'testing' ? android.invitationUrl : android.playStoreUrl).href;
+      expect(new URL(destination).protocol).toBe('https:');
+      if (android.status === 'public') expect(new URL(destination).hostname).toBe('play.google.com');
+      for (const selector of ['.hero-actions .button', '.closing a.button']) {
+        await expect(page.locator(selector)).toHaveAttribute('href', destination);
+        await expect(page.locator(selector)).toContainText(copy.label);
+        await expect(page.locator(selector)).toHaveAttribute('rel', 'noopener noreferrer');
+      }
+      await expect(page.locator('.closing .android-status')).toHaveCount(0);
+    }
+  }
+});
+
+test('phone menu selection closes and focuses the destination in every locale', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const locale of localeCodes) {
+    await page.goto(`/${locale}/`);
+    for (const [index, hash] of ['workflow', 'features', 'download'].entries()) {
+      await page.locator('[data-menu-toggle]').click();
+      const link = page.locator(`[data-menu-panel] a[href="/${locale}/#${hash}"]`);
+      if (index % 2) { await link.focus(); await page.keyboard.press('Enter'); }
+      else await link.click();
+      await expect(page.locator('[data-menu-panel]')).toBeHidden();
+      await expect(page.locator('[data-menu-toggle]')).toHaveAttribute('aria-expanded', 'false');
+      await expect(page).toHaveURL(new RegExp(`#${hash}$`));
+      await expect(page.locator(`#${hash}`)).toBeFocused();
+    }
+  }
 });
 
 test('illustrative review starts empty, applies only selected items, and resets', async ({ page }) => {

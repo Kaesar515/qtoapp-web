@@ -21,7 +21,7 @@ const groups: Array<{ label: string; pages: PageKey[] }> = [
   <div class="wrap">
   <div class="footer-top">
   <a class="brand" href={localizedPath(locale, 'home')} aria-label={messages.common.brandName}><img src="/assets/brand/qto-full-logo.png" width="327" height="114" alt={messages.alt.logo} loading="lazy" /></a>
-  <nav class="footer-nav" aria-label={messages.navigation.accessibility}>
+  <nav class="footer-nav" aria-label={messages.common.footerNavigation}>
     {groups.map((group, groupIndex) => (
       <div class="footer-group">
         <p class="footer-group-label" id={`footer-group-${groupIndex}`}>{group.label}</p>

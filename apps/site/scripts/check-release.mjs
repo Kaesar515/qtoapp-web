@@ -1,6 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { validatePublicationEvidence } from './publication-evidence.mjs';
+import { siteConfig } from '../src/config/site-config.mjs';
+import { reviewedContentSha256 } from './reviewed-content.mjs';
 
 const evidencePath = process.env.QTO_PUBLICATION_EVIDENCE?.trim();
 if (!evidencePath) {
@@ -16,7 +18,9 @@ try {
   process.exit(1);
 }
 
-const errors = validatePublicationEvidence(evidence);
+const errors = validatePublicationEvidence(evidence, {
+  ...siteConfig, reviewedContentSha256: await reviewedContentSha256(),
+});
 if (errors.length > 0) {
   console.error(`Production build blocked: publication evidence is incomplete:\n- ${errors.join('\n- ')}`);
   process.exit(1);

@@ -16,7 +16,7 @@ export interface AndroidAction {
 function safeHttps(value: string): URL | undefined {
   try {
     const url = new URL(value);
-    return url.protocol === 'https:' ? url : undefined;
+    return url.protocol === 'https:' && !url.username && !url.password ? url : undefined;
   } catch {
     return undefined;
   }

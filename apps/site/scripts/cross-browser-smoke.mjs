@@ -2,6 +2,7 @@ import { firefox, webkit } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 
 const baseURL = process.env.QTO_PREVIEW_URL ?? 'http://127.0.0.1:4322';
 const results = [];
@@ -29,6 +30,11 @@ for (const [name, engine] of [['firefox', firefox], ['webkit', webkit]]) {
     await page.keyboard.press('Escape');
     if (await menu.getAttribute('aria-expanded') !== 'false') throw new Error('menu did not close with Escape');
     item.checks.push('menu opens and closes with Escape');
+    await menu.click();
+    await page.locator('[data-menu-panel] a[href$="#download"]').click();
+    if (await menu.getAttribute('aria-expanded') !== 'false' || await page.locator('[data-menu-panel]').isVisible()) throw new Error('menu stayed open after section selection');
+    if (!(await page.locator('#download').evaluate((element) => document.activeElement === element))) throw new Error('section selection lost focus');
+    item.checks.push('menu section selection closes and focuses the destination');
     await page.goto(`${baseURL}/en/beta-feedback/`);
     if (!(await page.locator('[data-feedback-template]').isVisible())) throw new Error('feedback fallback is missing');
     item.checks.push('feedback fallback is visible');
@@ -41,7 +47,7 @@ for (const [name, engine] of [['firefox', firefox], ['webkit', webkit]]) {
   results.push(item);
 }
 
-const output = fileURLToPath(new URL('../../../test-results/t14-cross-browser.json', import.meta.url));
+const output = process.argv[2] ? resolve(process.argv[2]) : fileURLToPath(new URL('../../../test-results/t14-cross-browser.json', import.meta.url));
 await writeFile(output, `${JSON.stringify({ date: new Date().toISOString(), baseURL, results }, null, 2)}\n`, 'utf8');
 for (const item of results) console.log(`${item.name} ${item.version}: ${item.checks.length} checks, ${item.errors.length} errors`);
 if (results.some((item) => item.errors.length > 0)) process.exit(1);
