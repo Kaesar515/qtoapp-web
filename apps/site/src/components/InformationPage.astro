@@ -37,7 +37,11 @@ const feedbackGroups = [feedbackParts[0], feedbackParts[1], `${feedbackParts[2]}
 ) : pageKey === 'privacy' ? (
   <article class="info-page"><h1>{messages.privacy.heading}</h1><p class="info-lead">{messages.privacy.intro}</p>
     <SectionIndex label={messages.common.onThisPage} sections={privacySections} />
-    <div class="info-sections">{privacySections.map((section) => <section id={section.id}><h2>{section.title}</h2><p>{section.body}</p></section>)}</div>
+    <div class="info-sections">{privacySections.map((section, index) => <section id={section.id}>
+      <h2>{section.title}</h2><p>{section.body}</p>
+      {index === 0 && <><address class="legal-address"><bdi dir="ltr">{siteConfig.operator.name}<br />{siteConfig.operator.addressLines.map((line) => <>{line}<br /></>)}</bdi></address><p><a href={`mailto:${email}`}><bdi dir="ltr">{email}</bdi></a></p></>}
+      {index === 4 && <nav aria-label={messages.privacy.providerNoticesLabel}><ul>{siteConfig.privacyNoticeLinks.map((provider) => <li><a href={provider.url} rel="noreferrer">{provider.name}</a></li>)}</ul></nav>}
+    </section>)}</div>
   </article>
 ) : pageKey === 'impressum' ? (
   <article class="info-page">

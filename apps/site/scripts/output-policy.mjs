@@ -22,6 +22,11 @@ export function androidDestination(availability) {
 export function unexpectedHtmlDestinations(content, config) {
   const violations = [];
   const android = androidDestination(config.androidAvailability);
+  const providerNotices = new Set((config.privacyNoticeLinks ?? []).map(({ url: value }) => {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || url.username || url.password) throw new Error('Provider notice must be a credential-free HTTPS URL.');
+    return url.href;
+  }));
   for (const [, tag, attributes] of content.matchAll(/<([a-z][\w-]*)\b([^<>]*?)>/gi)) {
     for (const [, name, , raw] of attributes.matchAll(/\b(href|src|content)\s*=\s*(["'])(.*?)\2/gi)) {
       const destination = raw.replaceAll('&amp;', '&').replace(/&#(?:x([\da-f]+)|(\d+));/gi,
@@ -36,7 +41,8 @@ export function unexpectedHtmlDestinations(content, config) {
           violations.push('unexpected mail destination');
         }
       } else if (url.origin !== config.canonicalOrigin || url.username || url.password) {
-        if (!(tag.toLowerCase() === 'a' && name.toLowerCase() === 'href' && android && url.href === android)) {
+        if (!(tag.toLowerCase() === 'a' && name.toLowerCase() === 'href'
+          && ((android && url.href === android) || providerNotices.has(url.href)))) {
           violations.push('unexpected external destination');
         }
       }

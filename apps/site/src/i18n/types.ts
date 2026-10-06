@@ -142,6 +142,7 @@ export interface Messages {
     meta: MetaCopy;
     heading: string;
     intro: string;
+    providerNoticesLabel: string;
     sections: TitledBody[];
   };
   impressum: {

@@ -11,6 +11,17 @@ describe('production content policy', () => {
   });
 });
 describe('navigation versus resource destinations', () => {
+  it('permits exact provider notices only as navigation and rejects unsafe configurations', () => {
+    const destination = 'https://vercel.com/legal/privacy-notice';
+    const current = { ...config, privacyNoticeLinks: [{ name: 'Vercel', url: destination }] };
+    expect(unexpectedHtmlDestinations(`<a href="${destination}">Privacy</a>`, current)).toEqual([]);
+    for (const html of [`<a href="${destination}?tracking=1">Other</a>`, '<a href="https://vercel.com/other">Other</a>', `<script src="${destination}"></script>`, `<link href="${destination}">`, `<img src="${destination}">`, '<a href="https://user:secret@vercel.com/legal/privacy-notice">Other</a>']) {
+      expect(unexpectedHtmlDestinations(html, current)).not.toEqual([]);
+    }
+    for (const url of ['http://vercel.com/legal/privacy-notice', 'https://user:secret@vercel.com/legal/privacy-notice', 'javascript:alert(1)']) {
+      expect(() => unexpectedHtmlDestinations('', { ...config, privacyNoticeLinks: [{ name: 'Unsafe', url }] })).toThrow();
+    }
+  });
   it.each(['testing', 'public'])('allows only the exact %s navigation URL', (status) => {
     const destination = status === 'public' ? 'https://play.google.com/store/apps/details?id=fixture' : 'https://example.test/invite';
     const current = { ...config, androidAvailability: status === 'public' ? { status, playStoreUrl: destination } : { status, invitationUrl: destination } };

@@ -7,6 +7,7 @@ export interface SiteConfiguration {
   productName: string;
   canonicalOrigin: `https://${string}`;
   supportEmail: string;
+  privacyNoticeLinks: { name: string; url: `https://${string}` }[];
   operator: {
     name: string;
     addressLines: string[];

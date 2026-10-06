@@ -47,10 +47,19 @@ for (const locale of locales) {
 
 test('all information page structures render their complete localized arrays', async ({ page }) => {
   for (const locale of locales) {
-    const expected = { support: 5, privacy: 6, 'ai-reporting': 2, accessibility: 4 } as const;
+    const expected = { support: 5, privacy: 8, 'ai-reporting': 2, accessibility: 4 } as const;
     for (const [slug, count] of Object.entries(expected)) {
       await page.goto(`/${locale}/${slug}/`);
       await expect(page.locator('.info-sections section')).toHaveCount(count);
+      if (slug === 'privacy') {
+        const address = page.locator('main address bdi');
+        await expect(address).toHaveAttribute('dir', 'ltr');
+        expect((await address.innerText()).trim().split('\n')).toEqual(['Ali Ajib', 'c/o Federsitz', 'Marcel Schütte', 'Graefenhainweg 7A', '30519 Hannover']);
+        await expect(page.locator('#section-4')).toContainText('Gmail');
+        for (const url of ['https://vercel.com/legal/privacy-notice', 'https://porkbun.com/legal/agreement/privacy_policy', 'https://policies.google.com/privacy']) {
+          await expect(page.locator(`main a[href="${url}"]`)).toHaveAttribute('rel', 'noreferrer');
+        }
+      }
     }
     await page.goto(`/${locale}/beta-feedback/`);
     await expect(page.locator('[data-feedback-template]')).not.toBeEmpty();

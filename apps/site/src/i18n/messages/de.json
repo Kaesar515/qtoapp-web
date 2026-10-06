@@ -256,35 +256,44 @@
   },
   "privacy": {
     "meta": {
-      "title": "QtO Datenschutz",
-      "description": "Wie QtO mit App-Daten, optionalen Verbindungen, Websitebesuchen und Support-E-Mails umgeht."
+      "title": "QtO Datenschutzerklärung für die Website",
+      "description": "Datenschutz auf qtoapp.de: Website-Aufrufe, Support-Korrespondenz, Dienstleister, Aufbewahrung und Ihre Rechte."
     },
-    "heading": "Datenschutz",
-    "intro": "Deine Gedanken verdienen Sorgfalt. Hier erfährst du, wie App-Daten, optionale Verbindungen, Websitebesuche und Support-E-Mails behandelt werden.",
+    "heading": "Datenschutzerklärung",
+    "intro": "Diese Erklärung gilt für qtoapp.de und die Korrespondenz mit dem QtO-Support. Stand: 6. Oktober 2026.",
+    "providerNoticesLabel": "Datenschutzhinweise der Dienstleister",
     "sections": [
       {
-        "title": "App-Daten",
-        "body": "QtO ist auf lokal gespeicherte Notizen und App-Einträge sowie KI-Verarbeitung auf deinem Gerät ausgelegt."
+        "title": "Verantwortlicher",
+        "body": "Ali Ajib ist für die Website und die Support-Korrespondenz verantwortlich. Sie erreichen ihn unter der folgenden öffentlichen Zustelladresse oder per E-Mail."
       },
       {
-        "title": "Modelle und optionale Verbindungen",
-        "body": "Modelldownloads brauchen eine Verbindung. Ein zugelassener System-Sprachdienst kann Audio online verarbeiten."
+        "title": "Bereitstellung und Sicherheit der Website",
+        "body": "Vercel stellt Hosting und Inhaltsauslieferung bereit. Beim Aufruf einer Seite werden technische Informationen an die Infrastruktur übermittelt, darunter Ihre IP-Adresse, die angeforderte Ressource, der Zeitpunkt des Aufrufs und Browserinformationen. Vercel kann aus der IP-Adresse einen ungefähren Standort ableiten und Betriebs- und Sicherheitsprotokolle verarbeiten. Rechtsgrundlage für die Bereitstellung und Absicherung unserer Website ist unser berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO. Für Betriebsdaten der Dienstleister gelten die in deren Hinweisen beschriebenen Kriterien der Erforderlichkeit, Sicherheit und gesetzlichen Aufbewahrung; die sechsmonatige Support-Frist gilt nicht für Hosting-Protokolle."
       },
       {
-        "title": "Bilder und Exporte",
-        "body": "Die Texterkennung verarbeitet von dir ausgewählte Bilder. Manuelle Exporte verlassen beim Speichern oder Teilen den Schutz der App."
+        "title": "Sprache, Cookies und Demonstrationen",
+        "body": "Die Website setzt keine Cookies, speichert keine dauerhaften Browserkennungen und verwendet keine Besucheranalyse oder Werbetracker. Schriftarten, Bilder und Skripte werden von der Website selbst geladen. Die Startadresse nutzt die vom Hoster aus der Verbindungs-IP bereitgestellte Länderinformation: für Deutschland wird Deutsch gewählt, sonst Englisch. Sie können eine andere Sprache auswählen. Demonstrationen verwenden Beispieldaten und erstellen oder übertragen keine echten Notizen, Aufgaben oder KI-Meldungen. Eine Feedback-Vorlage wird nur nach einem Klick kopiert. E-Mail-Links öffnen Ihr E-Mail-Programm."
       },
       {
-        "title": "Sicherer Umgang mit KI-Antworten",
-        "body": "Diese Website lädt keine KI-Unterhaltungen hoch und sammelt keine Meldungen zu KI-Inhalten. Sende keine privaten Notizen oder Gesprächsverläufe an den Support."
+        "title": "E-Mail- und Postkorrespondenz",
+        "body": "Porkbun leitet Nachrichten an support@qtoapp.de an ein persönliches Google-/Gmail-Postfach weiter. Wir verwenden Ihre E-Mail-Adresse, Nachricht und etwaige Anhänge zur Bearbeitung Ihres Anliegens. Rechtsgrundlage ist unser berechtigtes Interesse an der Beantwortung von Anfragen nach Art. 6 Abs. 1 lit. f DSGVO. Die Kontaktaufnahme ist freiwillig; ohne Kontaktdaten können wir nicht antworten. Senden Sie keine Passwörter, privaten Notizen, vollständigen Chatverläufe oder sensiblen Anhänge. Post wird über den Adressdienst Federsitz zugestellt. Erledigte Korrespondenz löschen wir sechs Monate nach Abschluss, sofern kein laufender Vorgang, keine gesetzliche Pflicht oder Rechtsansprüche eine längere Aufbewahrung erfordern. Für Sicherungskopien und Betriebsdaten der Dienstleister gelten gesonderte Aufbewahrungskriterien."
       },
       {
-        "title": "Website und Support",
-        "body": "Diese Website verwendet keine Analysewerkzeuge, Werbetracker oder extern geladenen Schriftarten. Beim Laden einer Seite werden Netzwerkanfragen an den Hostinganbieter gesendet. Eine Support-E-Mail teilt die von dir gewählten Informationen mit dem Empfänger und den beteiligten E-Mail-Diensten."
+        "title": "Dienstleister und internationale Verarbeitung",
+        "body": "Vercel, Porkbun, Google und der Zustelladressdienst erhalten die für ihre jeweilige Aufgabe erforderlichen Informationen. Vercel, Porkbun und Google können Daten außerhalb des Europäischen Wirtschaftsraums, auch in den USA, verarbeiten. Ihre Datenschutzhinweise beschreiben Verarbeitungsorte, Aufbewahrung und jeweils anwendbare Garantien für Übermittlungen, etwa Angemessenheitsregelungen oder vertragliche Garantien. Weitere Informationen finden Sie in den folgenden Hinweisen. Informationen zu den für Ihre Korrespondenz geltenden Garantien erhalten Sie auf Anfrage. Wir verkaufen Ihre Support-Nachrichten nicht."
       },
       {
-        "title": "Deine Wahl und Kontakt",
-        "body": "Bei Fragen zu personenbezogenen Daten oder Anfragen zu Auskunft, Berichtigung oder Löschung erreichst du uns unter support@qtoapp.de. Teile nur die Angaben, die zur Erklärung deiner Anfrage nötig sind."
+        "title": "Ihre Datenschutzrechte",
+        "body": "Unter den jeweiligen gesetzlichen Voraussetzungen können Sie Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung oder Datenübertragbarkeit verlangen. Wenden Sie sich an support@qtoapp.de und übermitteln Sie nur die zur Zuordnung Ihrer Anfrage erforderlichen Informationen. Sie können sich bei einer zuständigen Datenschutzaufsichtsbehörde beschweren, insbesondere in dem EU-Mitgliedstaat Ihres gewöhnlichen Aufenthalts, Ihres Arbeitsplatzes oder des mutmaßlichen Verstoßes. Diese Website trifft keine automatisierten Entscheidungen mit rechtlicher oder ähnlich erheblicher Wirkung für Sie."
+      },
+      {
+        "title": "Ihr Widerspruchsrecht",
+        "body": "Sie können einer Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO jederzeit aus Gründen widersprechen, die sich aus Ihrer besonderen Situation ergeben. Senden Sie Ihren Widerspruch an support@qtoapp.de. Wir prüfen ihn nach Art. 21 DSGVO und beenden die Verarbeitung, sofern keine gesetzlich zulässige Ausnahme die Fortsetzung erlaubt."
+      },
+      {
+        "title": "Geltungsbereich und Änderungen",
+        "body": "Diese Erklärung betrifft die Website und Korrespondenz, nicht die Verarbeitung innerhalb der installierten Android-App. Die Website kann auf die in der App gespeicherten Notizen weder zugreifen noch sie löschen. Ändert sich die Verarbeitung auf der Website, aktualisieren wir diese Erklärung. Das Datum oben bezeichnet diese Fassung."
       }
     ]
   },

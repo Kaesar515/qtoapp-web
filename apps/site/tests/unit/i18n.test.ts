@@ -47,7 +47,7 @@ describe('locale metadata and dictionary selection', () => {
     expect(messages?.common.onThisPage).toBeTruthy();
     expect(messages?.home.faq).toHaveLength(4);
     expect(messages?.support.topics).toHaveLength(5);
-    expect(messages?.privacy.sections).toHaveLength(6);
+    expect(messages?.privacy.sections).toHaveLength(8);
   });
 
   test('rejects unknown and malformed locale input instead of falling back to English', () => {
