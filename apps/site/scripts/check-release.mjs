@@ -1,20 +1,18 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { validatePublicationEvidence } from './publication-evidence.mjs';
 import { siteConfig } from '../src/config/site-config.mjs';
 import { reviewedContentSha256 } from './reviewed-content.mjs';
 
-const evidencePath = process.env.QTO_PUBLICATION_EVIDENCE?.trim();
-if (!evidencePath) {
-  console.error('Production build blocked: QTO_PUBLICATION_EVIDENCE must name an approved evidence JSON file.');
-  process.exit(1);
-}
+const evidencePath = process.env.QTO_PUBLICATION_EVIDENCE?.trim()
+  || fileURLToPath(new URL('../publication-evidence.json', import.meta.url));
 
 let evidence;
 try {
   evidence = JSON.parse(await readFile(resolve(evidencePath), 'utf8'));
 } catch {
-  console.error('Production build blocked: publication evidence could not be read as JSON.');
+  console.error('Production build blocked: approved publication evidence is missing or could not be read as JSON.');
   process.exit(1);
 }
 

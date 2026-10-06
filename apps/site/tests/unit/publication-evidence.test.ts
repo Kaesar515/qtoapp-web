@@ -1,4 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { spawnSync } from 'node:child_process';
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { validatePublicationEvidence } from '../../scripts/publication-evidence.mjs';
 
 const build = { canonicalOrigin: 'https://qtoapp.de', androidAvailability: { status: 'unavailable' }, reviewedContentSha256: '0'.repeat(64) };
@@ -64,5 +69,57 @@ describe('publication evidence guard', () => {
     value.publicationState = 'testing';
     value.android = { status: 'testing', destination: 'http://example.test/invite', date: '2026-09-20', evidence: 'test-link' };
     expect(validatePublicationEvidence(value, build)).toContain('Android destination must use HTTPS');
+  });
+});
+
+const siteRoot = fileURLToPath(new URL('../../', import.meta.url));
+const guardPath = join(siteRoot, 'scripts/check-release.mjs');
+const acceptedEvidence = JSON.parse(await readFile(join(siteRoot, 'publication-evidence.json'), 'utf8'));
+
+function runGuard(evidencePath = '', cwd = siteRoot, script = guardPath) {
+  return spawnSync(process.execPath, [script], {
+    cwd, encoding: 'utf8',
+    env: { ...process.env, QTO_PUBLICATION_EVIDENCE: evidencePath },
+  });
+}
+
+describe('release guard file resolution', () => {
+  it('uses the approved project record without an environment variable or matching working directory', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'qto-release-default-'));
+    try {
+      const result = runGuard('', directory);
+      expect(result.status).toBe(0);
+      expect(result.stdout).toContain('complete pre-build guard');
+    } finally { await rm(directory, { recursive: true, force: true }); }
+  });
+
+  it.each([
+    ['missing', null, 'missing or could not be read'],
+    ['malformed', '{broken', 'missing or could not be read'],
+    ['stale', JSON.stringify({ ...acceptedEvidence, approval: { ...acceptedEvidence.approval, reviewedContentSha256: '0'.repeat(64) } }), 'does not match reviewed build content'],
+    ['synthetic', JSON.stringify({ ...acceptedEvidence, syntheticTestOnly: true }), 'synthetic test evidence cannot approve publication'],
+  ])('rejects a %s explicit override instead of falling back to the approved record', async (_name, content, message) => {
+    const directory = await mkdtemp(join(tmpdir(), 'qto-release-override-'));
+    const path = join(directory, 'evidence.json');
+    try {
+      if (content !== null) await writeFile(path, content);
+      const result = runGuard(path);
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain(message);
+    } finally { await rm(directory, { recursive: true, force: true }); }
+  });
+
+  it('still blocks a checkout without the default approval record', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'qto-release-absent-'));
+    try {
+      await mkdir(join(directory, 'scripts'), { recursive: true });
+      await mkdir(join(directory, 'src/config'), { recursive: true });
+      for (const path of ['scripts/check-release.mjs', 'scripts/publication-evidence.mjs', 'scripts/reviewed-content.mjs', 'src/config/site-config.mjs']) {
+        await copyFile(join(siteRoot, path), join(directory, path));
+      }
+      const result = runGuard('', directory, join(directory, 'scripts/check-release.mjs'));
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain('missing or could not be read');
+    } finally { await rm(directory, { recursive: true, force: true }); }
   });
 });

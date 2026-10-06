@@ -49,7 +49,7 @@ jobs:
       - name: Build and scan approved production artifact
         if: ${{ inputs.production }}
         env:
-          QTO_PUBLICATION_EVIDENCE: ../../docs/operations/publication-evidence.json
+          QTO_PUBLICATION_EVIDENCE: publication-evidence.json
         run: |
           npm run build:release
           npm run check:output:release
