@@ -7,6 +7,10 @@ export interface SiteConfiguration {
   productName: string;
   canonicalOrigin: `https://${string}`;
   supportEmail: string;
+  operator: {
+    name: string;
+    addressLines: string[];
+  };
   androidAvailability: AndroidAvailability;
 }
 

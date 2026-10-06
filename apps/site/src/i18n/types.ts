@@ -148,6 +148,7 @@ export interface Messages {
     meta: MetaCopy;
     heading: string;
     body: string;
+    operatorLabel: string;
     contactLabel: string;
   };
   aiReporting: {

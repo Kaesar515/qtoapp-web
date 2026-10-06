@@ -244,6 +244,7 @@ details[open] .disclosure-mark::after { transform: none; }
 .feedback-action-group { margin-inline-start: 42px; }
 .info-page .feedback-contact { margin-block: 0 8px; font-size: 14px; }
 .info-page .feedback-next-step { margin-block: 12px 0; color: var(--color-muted); font-size: 14px; }
+.legal-address { font-style: normal; line-height: 1.8; }
 .not-found nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 24px; padding: 0; }
 html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { letter-spacing: 0; line-height: 1.45; }
 html[dir="rtl"] h1 { font-size: clamp(44px, 5.3vw, 76px); }

@@ -40,7 +40,15 @@ const feedbackGroups = [feedbackParts[0], feedbackParts[1], `${feedbackParts[2]}
     <div class="info-sections">{privacySections.map((section) => <section id={section.id}><h2>{section.title}</h2><p>{section.body}</p></section>)}</div>
   </article>
 ) : pageKey === 'impressum' ? (
-  <article class="info-page"><h1>{messages.impressum.heading}</h1><p class="info-lead">{messages.impressum.body}</p><h2>{messages.impressum.contactLabel}</h2><p><a href={`mailto:${email}`}><bdi dir="ltr">{email}</bdi></a></p></article>
+  <article class="info-page">
+    <h1>{messages.impressum.heading}</h1><p class="info-lead">{messages.impressum.body}</p>
+    <div class="info-sections">
+      <section aria-labelledby="legal-operator"><h2 id="legal-operator">{messages.impressum.operatorLabel}</h2>
+        <address class="legal-address"><bdi dir="ltr">{siteConfig.operator.name}<br />{siteConfig.operator.addressLines.map((line) => <>{line}<br /></>)}</bdi></address>
+      </section>
+      <section aria-labelledby="legal-contact"><h2 id="legal-contact">{messages.impressum.contactLabel}</h2><p><a href={`mailto:${email}`}><bdi dir="ltr">{email}</bdi></a></p></section>
+    </div>
+  </article>
 ) : pageKey === 'ai-reporting' ? (
   <article class="info-page"><h1>{messages.aiReporting.heading}</h1><p class="info-lead">{messages.aiReporting.intro}</p>
     <div class="info-sections">{reportingSections.map((detail) => <section id={detail.id}><h2>{detail.title}</h2><p>{detail.body}</p></section>)}</div>

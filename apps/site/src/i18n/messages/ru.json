@@ -294,7 +294,8 @@
       "description": "Правовая и контактная информация QtO — Quick Thought Organizer."
     },
     "heading": "Правовая информация",
-    "body": "QtO — Quick Thought Organizer. Место для ваших заметок, задач и привычек.",
+    "body": "Сведения об операторе сайта QtO — Quick Thought Organizer.",
+    "operatorLabel": "Оператор сайта",
     "contactLabel": "Связаться"
   },
   "aiReporting": {

@@ -55,7 +55,12 @@ test('all information page structures render their complete localized arrays', a
     await page.goto(`/${locale}/beta-feedback/`);
     await expect(page.locator('[data-feedback-template]')).not.toBeEmpty();
     await page.goto(`/${locale}/impressum/`);
-    await expect(page.locator('main bdi[dir="ltr"]').first()).toContainText('support@qtoapp.de');
+    await expect(page.locator('main a[href="mailto:support@qtoapp.de"] bdi')).toHaveAttribute('dir', 'ltr');
+    await expect(page.locator('main a[href="mailto:support@qtoapp.de"]')).toHaveText('support@qtoapp.de');
+    const address = page.locator('main address bdi');
+    await expect(address).toHaveAttribute('dir', 'ltr');
+    expect((await address.innerText()).trim().split('\n')).toEqual(['Ali Ajib', 'c/o Federsitz', 'Marcel Schütte', 'Graefenhainweg 7A', '30519 Hannover']);
+    await expect(page.locator('main')).not.toContainText('Dein Name');
   }
 });
 

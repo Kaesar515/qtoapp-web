@@ -294,7 +294,8 @@
       "description": "المعلومات القانونية وبيانات التواصل الخاصة بـ QtO — Quick Thought Organizer."
     },
     "heading": "الإشعار القانوني",
-    "body": "QtO — Quick Thought Organizer. مساحة لملاحظاتك ومهامك وروتيناتك.",
+    "body": "معلومات الجهة المسؤولة عن موقع QtO — Quick Thought Organizer.",
+    "operatorLabel": "المسؤول عن الموقع",
     "contactLabel": "التواصل"
   },
   "aiReporting": {

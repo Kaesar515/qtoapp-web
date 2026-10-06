@@ -294,7 +294,8 @@
       "description": "Legal and contact information for QtO — Quick Thought Organizer."
     },
     "heading": "Legal notice",
-    "body": "QtO — Quick Thought Organizer. A place for your notes, tasks, and routines.",
+    "body": "Provider information for the QtO — Quick Thought Organizer website.",
+    "operatorLabel": "Website operator",
     "contactLabel": "Contact"
   },
   "aiReporting": {
