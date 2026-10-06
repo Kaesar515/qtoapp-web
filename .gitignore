@@ -7,6 +7,18 @@ apps/site/playwright-report/
 apps/site/test-results/
 apps/site/coverage/
 
+# Generated validation artifacts stay local; keep the written review reports.
+/test-results/**
+!/test-results/**/
+!/test-results/**/*.md
+
+# Local dependencies/build tools in any future workspace directory
+**/node_modules/
+**/.astro/
+**/.vercel/
+**/playwright-report/
+**/coverage/
+
 # Local configuration and secrets
 .env
 .env.*
@@ -14,6 +26,16 @@ apps/site/coverage/
 apps/site/.env
 apps/site/.env.*
 !apps/site/.env.example
+**/.env
+**/.env.*
+!**/.env.example
+.npmrc
+**/.npmrc
+.netrc
+_netrc
+**/credentials.json
+**/service-account*.json
+**/client-secret*.json
 
 # Editor and operating-system metadata
 .DS_Store
@@ -22,6 +44,8 @@ Thumbs.db
 
 # Local recovery archives, tool state, and browser caches
 backups/*.tar.gz
+/backups/*
+!/backups/ReadMe.md
 output/
 .agents/
 .codex/
@@ -35,3 +59,12 @@ output/
 *.pfx
 *.jks
 *.keystore
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.sqlite
+*.sqlite3
+*.db
+.idea/

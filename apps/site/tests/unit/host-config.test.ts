@@ -5,7 +5,7 @@ const config = JSON.parse(await readFile(new URL('../../vercel.json', import.met
 
 describe('Vercel static configuration', () => {
   it('uses the guarded release command and exact static output', () => {
-    expect(config.buildCommand).toBe('npm run build:release');
+    expect(config.buildCommand).toBe('npm run build:release && npm run check:output:release');
     expect(config.installCommand).toBe('npm ci');
     expect(config.outputDirectory).toBe('dist');
   });

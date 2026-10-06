@@ -17,6 +17,11 @@ for (const route of routes) {
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
       await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
       await expect(page.locator('link[rel="alternate"]')).toHaveCount(5);
+      const currentLocale = await page.locator('meta[property="og:locale"]').getAttribute('content');
+      expect(currentLocale).toMatch(/^[a-z]{2}_[A-Z]{2}$/);
+      const otherLocales = await page.locator('meta[property="og:locale:alternate"]').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('content')));
+      expect(new Set(otherLocales).size).toBe(3);
+      expect(otherLocales).not.toContain(currentLocale);
       await expect(page.locator('footer a')).not.toHaveCount(0);
     }
     await page.setViewportSize({ width: 390, height: 844 });

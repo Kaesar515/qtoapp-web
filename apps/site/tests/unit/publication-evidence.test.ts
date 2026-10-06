@@ -22,6 +22,17 @@ function validEvidence() {
 
 describe('publication evidence guard', () => {
   it('accepts a complete prelaunch fixture', () => expect(validatePublicationEvidence(validEvidence(), build)).toEqual([]));
+  it.each(['2026-02-31', '2025-02-29', '2026-04-31', '2026-13-01', '2026-00-10', '9999-12-31', '2026-1-6'])('rejects invalid or future calendar date %s', (date) => {
+    const value = validEvidence(); value.approval.date = date;
+    expect(validatePublicationEvidence(value, build)).toContain('publication approval date is invalid');
+  });
+  it('accepts a real past leap day', () => {
+    const value = validEvidence(); value.approval.date = '2024-02-29';
+    expect(validatePublicationEvidence(value, build)).toEqual([]);
+  });
+  it('rejects explicitly synthetic evidence even when every approval field is true', () => {
+    expect(validatePublicationEvidence({ ...validEvidence(), syntheticTestOnly: true }, build)).toContain('synthetic test evidence cannot approve publication');
+  });
   it.each([
     ['legal approval', (value: any) => { value.legal.approved = false; }, 'legal evidence is not approved'],
     ['translation approval', (value: any) => { value.copy.ar.approved = false; }, 'ar copy approval is missing'],

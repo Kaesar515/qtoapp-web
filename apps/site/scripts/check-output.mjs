@@ -55,6 +55,7 @@ const metadataPath = join(root, 'build-metadata.json');
 let metadata;
 try { metadata = JSON.parse(await readFile(metadataPath, 'utf8')); } catch { violations.push('build-metadata.json is missing or invalid'); }
 if (metadata?.schemaVersion !== 1 || metadata?.mode !== mode) violations.push(`build metadata does not match requested ${mode} scan`);
+if (metadata?.syntheticTestOnly === true) violations.push('synthetic test artifact cannot pass publication output checks');
 if (JSON.stringify(metadata?.androidAvailability) !== JSON.stringify(siteConfig.androidAvailability)) violations.push('build Android state does not match configuration');
 if (metadata?.reviewedContentSha256 !== await reviewedContentSha256()) violations.push('build content identity does not match current source');
 

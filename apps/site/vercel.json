@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
   "installCommand": "npm ci",
-  "buildCommand": "npm run build:release",
+  "buildCommand": "npm run build:release && npm run check:output:release",
   "outputDirectory": "dist",
   "trailingSlash": true,
   "redirects": [

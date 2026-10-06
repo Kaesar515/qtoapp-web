@@ -4,7 +4,7 @@ const datedSections = ['legal', 'mailbox', 'features', 'assets', 'design', 'host
 function isDate(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const parsed = new Date(`${value}T00:00:00Z`);
-  return !Number.isNaN(parsed.valueOf()) && parsed <= new Date();
+  return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value && parsed <= new Date();
 }
 
 function hasReference(value) {
@@ -14,6 +14,7 @@ function hasReference(value) {
 export function validatePublicationEvidence(value, build) {
   const errors = [];
   if (!value || typeof value !== 'object' || Array.isArray(value)) return ['evidence must be a JSON object'];
+  if (value.syntheticTestOnly === true) errors.push('synthetic test evidence cannot approve publication');
   if (value.schemaVersion !== 1) errors.push('schemaVersion must equal 1');
   if (!['prelaunch', 'testing', 'public'].includes(value.publicationState)) errors.push('publicationState is invalid');
 

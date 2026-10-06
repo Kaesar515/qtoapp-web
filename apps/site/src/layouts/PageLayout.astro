@@ -36,6 +36,7 @@ const alternates = localeCodes.map((targetLocale) => {
   return { locale: targetLocale, href: new URL(path, siteConfig.canonicalOrigin).toString() };
 });
 const englishAlternate = alternates.find((item) => item.locale === 'en');
+const openGraphLocales: Record<Locale, string> = { en: 'en_US', de: 'de_DE', ar: 'ar_SA', ru: 'ru_RU' };
 ---
 
 <!doctype html>
@@ -55,7 +56,8 @@ const englishAlternate = alternates.find((item) => item.locale === 'en');
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={`${siteConfig.canonicalOrigin}/assets/illustrations/thought-path.svg`} />
-    <meta property="og:locale" content={locale} />
+    <meta property="og:locale" content={openGraphLocales[locale]} />
+    {localeCodes.filter((item) => item !== locale).map((item) => <meta property="og:locale:alternate" content={openGraphLocales[item]} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
   </head>
