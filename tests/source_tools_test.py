@@ -54,6 +54,24 @@ class SourceSecretChecks(unittest.TestCase):
         (self.repo / 'Notes.md').write_text('token=' + FAKE)
         self.assert_rejected_without_echo(self.scan())
 
+    def test_staged_secret_with_safe_working_copy_is_rejected(self):
+        (self.repo / 'Notes.md').write_text('token=' + FAKE)
+        self.git('add', 'Notes.md')
+        (self.repo / 'Notes.md').write_text('Safe working copy.\n')
+        self.assert_rejected_without_echo(self.scan())
+
+    def test_staged_secret_with_missing_working_copy_is_rejected(self):
+        (self.repo / 'Notes.md').write_text('token=' + FAKE)
+        self.git('add', 'Notes.md')
+        (self.repo / 'Notes.md').unlink()
+        self.assert_rejected_without_echo(self.scan())
+
+    def test_secret_in_commit_message_is_rejected(self):
+        (self.repo / 'ReadMe.md').write_text('Another safe fixture.\n')
+        self.git('add', 'ReadMe.md')
+        self.git('commit', '-qm', 'Synthetic token=' + FAKE)
+        self.assert_rejected_without_echo(self.scan())
+
     def test_deleted_secret_is_still_found_in_history(self):
         (self.repo / 'Notes.md').write_text('token=' + FAKE)
         self.commit()
