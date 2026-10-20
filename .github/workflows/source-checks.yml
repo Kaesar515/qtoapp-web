@@ -1,0 +1,29 @@
+name: Source checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install checksum-verified scanner
+        run: python3 scripts/install-gitleaks.py --destination "$RUNNER_TEMP/gitleaks"
+      - name: Prove current, untracked and historical secret rejection
+        env:
+          GITLEAKS_BIN: ${{ runner.temp }}/gitleaks
+        run: python3 -m unittest discover -s tests -p '*_test.py'
+      - name: Scan all fetched history and candidate files
+        run: python3 scripts/check-secrets.py --binary "$RUNNER_TEMP/gitleaks"
+      - name: Check public documentation links
+        run: python3 scripts/check-doc-links.py

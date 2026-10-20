@@ -4,67 +4,67 @@
   "approval": {
     "approved": true,
     "date": "2026-10-06",
-    "evidence": "ReleaseEvidence.md: October6 owner instruction \"do it\" after release-approval configuration explanation; current-version owner acceptance",
+    "evidence": "docs/ReleaseApproval.md: historical owner record; approval scope and limitations",
     "reviewedContentSha256": "6248c3c16a24905ce071a87f93ce24535d14718036eb1ac9e9636ff201deb822"
   },
   "copy": {
     "en": {
       "approved": true,
       "date": "2026-10-06",
-      "evidence": "ReleaseEvidence.md: owner accepts current four-language website for first launch; no native-speaker certification is claimed"
+      "evidence": "docs/ReleaseApproval.md: historical en copy acceptance; no native-speaker certification"
     },
     "de": {
       "approved": true,
       "date": "2026-10-06",
-      "evidence": "ReleaseEvidence.md: owner accepts current four-language website for first launch; no native-speaker certification is claimed"
+      "evidence": "docs/ReleaseApproval.md: historical de copy acceptance; no native-speaker certification"
     },
     "ar": {
       "approved": true,
       "date": "2026-10-06",
-      "evidence": "ReleaseEvidence.md: owner accepts current four-language website for first launch; no native-speaker certification is claimed"
+      "evidence": "docs/ReleaseApproval.md: historical ar copy acceptance; no native-speaker certification"
     },
     "ru": {
       "approved": true,
       "date": "2026-10-06",
-      "evidence": "ReleaseEvidence.md: owner accepts current four-language website for first launch; no native-speaker certification is claimed"
+      "evidence": "docs/ReleaseApproval.md: historical ru copy acceptance; no native-speaker certification"
     }
   },
   "legal": {
     "approved": true,
     "publicIdentityComplete": true,
     "date": "2026-10-06",
-    "evidence": "ReleaseEvidence.md: owner accepts current website policy and supplied Ali Ajib/Federsitz address; independent specialist legal review is not claimed"
+    "evidence": "docs/ReleaseApproval.md: historical owner record; legal scope and limitations"
   },
   "mailbox": {
     "verified": true,
     "date": "2026-10-03",
-    "evidence": "Owner confirmed email works in the 2026-10-03 conversation; independent delivery not tested"
+    "evidence": "docs/ReleaseApproval.md: historical owner record; mailbox scope and limitations"
   },
   "features": {
     "approved": true,
     "date": "2026-10-06",
-    "evidence": "FinalWebsiteReview20261006.md: verified website-only features; owner accepts current release"
+    "evidence": "docs/ReleaseApproval.md: historical owner record; features scope and limitations"
   },
   "assets": {
     "approved": true,
     "date": "2026-10-06",
-    "evidence": "ReleaseEvidence.md: owner accepts current brand/font assets and explicitly labeled app illustrations for this website release"
+    "evidence": "docs/ReleaseApproval.md: historical owner record; assets scope and limitations"
   },
   "design": {
     "approved": true,
     "date": "2026-10-06",
-    "evidence": "ReleaseEvidence.md: owner accepts current design for first release; optional polish deferred"
+    "evidence": "docs/ReleaseApproval.md: historical owner record; design scope and limitations"
   },
   "host": {
     "approved": true,
     "provider": "vercel",
     "canonicalOrigin": "https://qtoapp.de",
     "date": "2026-10-06",
-    "evidence": "ReleaseEvidence.md: owner-selected Vercel Hobby; supplied import screenshot confirms kaesar515 projects, qtoapp-web, main, apps/site, Astro"
+    "evidence": "docs/ReleaseApproval.md: historical owner record; host scope and limitations"
   },
   "android": {
     "status": "unavailable",
     "date": "2026-10-03",
-    "evidence": "Owner requested the final presentation with the real download link to be added later"
+    "evidence": "docs/ReleaseApproval.md: historical owner record; android scope and limitations"
   }
 }

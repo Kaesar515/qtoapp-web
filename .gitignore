@@ -68,3 +68,34 @@ output/
 *.sqlite3
 *.db
 .idea/
+
+# Source-review tooling, private captures and local credentials
+.superpowers/
+**/__pycache__/
+*.py[cod]
+*.bundle
+*.hprof
+*.heapsnapshot
+*.pftrace
+*.perfetto-trace
+*.har
+**/key.properties
+**/.netrc
+**/_netrc
+**/.ssh/
+**/.aws/
+**/.kube/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+/project-assets/tran.txt
+
+# Private project history and operational evidence (kept locally)
+/memory-bank/
+/tasks/
+/docs/operations/
+/docs/references/
+/docs/design/
+/docs/content/
+/backups/
+/test-results/
