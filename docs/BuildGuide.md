@@ -48,3 +48,7 @@ The first command checks the complete owner-approved `publication-evidence.json`
 Documentation and repository-tooling changes outside that digest do not approve a changed website. A fork must provide its own truthful operator/configuration and approval; do not reuse QtO's owner acceptance. The Vercel target is root `apps/site`, output `dist`, build `npm run build:release && npm run check:output:release`. Creating a public repository does not authorize deployment or DNS changes.
 
 Keep raw logs, traces, screenshots and recovery archives local. Source publication and installed Android/Google Play certification are separate workflows.
+
+## December 2026 dependency update
+
+The site pins Astro 7.5.3 and Vitest 5.1.2. SVGO 4.1.0 uses scoped npm overrides for css-select 7.0.0 and css-what 8.1.0 to resolve audit findings. These exceed the ranges declared by SVGO. When updating SVGO, check whether the overrides are still needed, test CSS selector handling in SVG optimization, run the full site tests and refresh the dependency inventory and production digest.

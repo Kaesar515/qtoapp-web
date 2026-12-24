@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "publicationState": "prelaunch",
+  "publicationState": "public",
   "approval": {
     "approved": true,
-    "date": "2026-10-06",
-    "evidence": "docs/ReleaseApproval.md: historical owner record; approval scope and limitations",
-    "reviewedContentSha256": "6248c3c16a24905ce071a87f93ce24535d14718036eb1ac9e9636ff201deb822"
+    "date": "2026-12-24",
+    "evidence": "docs/ReleaseApproval.md — owner requested screenshot, localized copy, Play and GitHub update and publication",
+    "reviewedContentSha256": "436b1e54b696cf3f49e6d0d8203a9772614af5f3efb08e5c047a39721c7e535a"
   },
   "copy": {
     "en": {
       "approved": true,
-      "date": "2026-10-06",
-      "evidence": "docs/ReleaseApproval.md: historical en copy acceptance; no native-speaker certification"
+      "date": "2026-12-24",
+      "evidence": "docs/ReleaseApproval.md — owner requested screenshot, localized copy, Play and GitHub update and publication"
     },
     "de": {
       "approved": true,
-      "date": "2026-10-06",
-      "evidence": "docs/ReleaseApproval.md: historical de copy acceptance; no native-speaker certification"
+      "date": "2026-12-24",
+      "evidence": "docs/ReleaseApproval.md — owner requested screenshot, localized copy, Play and GitHub update and publication"
     },
     "ar": {
       "approved": true,
-      "date": "2026-10-06",
-      "evidence": "docs/ReleaseApproval.md: historical ar copy acceptance; no native-speaker certification"
+      "date": "2026-12-24",
+      "evidence": "docs/ReleaseApproval.md — owner requested screenshot, localized copy, Play and GitHub update and publication"
     },
     "ru": {
       "approved": true,
-      "date": "2026-10-06",
-      "evidence": "docs/ReleaseApproval.md: historical ru copy acceptance; no native-speaker certification"
+      "date": "2026-12-24",
+      "evidence": "docs/ReleaseApproval.md — owner requested screenshot, localized copy, Play and GitHub update and publication"
     }
   },
   "legal": {
@@ -47,13 +47,13 @@
   },
   "assets": {
     "approved": true,
-    "date": "2026-10-06",
-    "evidence": "docs/ReleaseApproval.md: historical owner record; assets scope and limitations"
+    "date": "2026-12-24",
+    "evidence": "docs/ReleaseApproval.md — owner requested screenshot, localized copy, Play and GitHub update and publication"
   },
   "design": {
     "approved": true,
-    "date": "2026-10-06",
-    "evidence": "docs/ReleaseApproval.md: historical owner record; design scope and limitations"
+    "date": "2026-12-24",
+    "evidence": "docs/ReleaseApproval.md — owner requested screenshot, localized copy, Play and GitHub update and publication"
   },
   "host": {
     "approved": true,
@@ -63,8 +63,9 @@
     "evidence": "docs/ReleaseApproval.md: historical owner record; host scope and limitations"
   },
   "android": {
-    "status": "unavailable",
-    "date": "2026-10-03",
-    "evidence": "docs/ReleaseApproval.md: historical owner record; android scope and limitations"
+    "status": "public",
+    "destination": "https://play.google.com/store/apps/details?id=de.qtoapp.qto",
+    "date": "2026-12-24",
+    "evidence": "docs/ReleaseApproval.md — owner requested screenshot, localized copy, Play and GitHub update and publication"
   }
 }

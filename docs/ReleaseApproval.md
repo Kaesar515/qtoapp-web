@@ -7,3 +7,10 @@ The approved content digest is `6248c3c16a24905ce071a87f93ce24535d14718036eb1ac9
 The source-preparation work changes repository documentation, license, CI/ignore tooling and the wording of this nonsecret approval reference. Runtime/assets/configuration/package/build-script digest remains unchanged. No private correspondence or account credentials are included. Original evidence remains privately recoverable.
 
 A production build still validates every required field and matches the actual content/configuration digest. Changing any covered input requires real owner approval for the new candidate. Fork maintainers must replace the original operator/contact/origin and supply their own truthful approval; the original record grants no authority over a different deployment. Synthetic fixtures can test validation mechanics but never authorize a release.
+
+## December 2026 Android release update
+
+The owner requested publication of the real Android screenshots, localized descriptions, Google Play destination and links to the Android source and releases. This update supersedes the October prelaunch state. The Google Play listing for `de.qtoapp.qto` and both GitHub destinations returned HTTP 200 without authentication. The three demo images matched the Android project screenshots before WebP conversion. This update does not certify device behavior or constitute a new legal or native-language review.
+
+The production content digest for this update is `436b1e54b696cf3f49e6d0d8203a9772614af5f3efb08e5c047a39721c7e535a`.
+The owner also authorized updating Astro, Vitest and affected indirect dependencies and retesting before publication.

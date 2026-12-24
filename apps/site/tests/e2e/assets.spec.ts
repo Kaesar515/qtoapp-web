@@ -67,3 +67,21 @@ test('Arabic shapes in its local font with RTL layout and isolated LTR email', a
 
   await page.screenshot({ path: resolve(evidenceDirectory, 'arabic-rtl-font.png'), fullPage: true });
 });
+
+test('QtO screenshots open at full size and app links target the Android project', async ({ page }) => {
+  for (const locale of ['en', 'de', 'ar', 'ru']) {
+    await page.goto('/' + locale + '/');
+    const gallery = page.locator('.preview-gallery');
+    await gallery.scrollIntoViewIfNeeded();
+    await expect(gallery.locator('img')).toHaveCount(3);
+    await expect(page.locator('footer a[href="https://github.com/Kaesar515/QtO"]')).toHaveCount(1);
+    await expect(page.locator('footer a[href="https://github.com/Kaesar515/QtO/releases"]')).toHaveCount(1);
+    for (const image of await gallery.locator('img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect(image).toHaveJSProperty('naturalWidth', 830);
+      await expect(image).toHaveAttribute('alt', /.+/);
+    }
+    await gallery.locator('a').last().click();
+    await expect(page).toHaveURL(/\/assets\/screenshots\/review\.webp$/);
+  }
+});

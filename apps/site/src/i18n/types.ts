@@ -33,6 +33,7 @@ export interface LocaleMeta {
 export interface Messages {
   locale: Locale;
   common: {
+    releases: string;
     brandName: string;
     skipToContent: string;
     languageSelector: string;
@@ -55,11 +56,7 @@ export interface Messages {
   home: {
     preview: {
       eyebrow: string;
-      notesLabel: string;
-      note: string;
-      caption: string;
-      navigationLabel: string;
-      tabs: [string, string, string, string, string];
+      captions: [string, string, string];
       androidNav: string;
       closingPayoff: string;
     };

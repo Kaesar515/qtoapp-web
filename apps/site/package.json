@@ -27,9 +27,15 @@
     "@axe-core/playwright": "4.13.0",
     "@playwright/test": "1.63.0",
     "@types/node": "24.13.6",
-    "astro": "7.3.3",
+    "astro": "7.5.3",
     "sharp": "0.35.5",
     "typescript": "6.0.3",
-    "vitest": "5.0.1"
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
   }
 }

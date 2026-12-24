@@ -1,6 +1,7 @@
 {
   "locale": "de",
   "common": {
+    "releases": "App-Versionen",
     "brandName": "QtO — Quick Thought Organizer",
     "skipToContent": "Zum Inhalt springen",
     "languageSelector": "Sprache auswählen",
@@ -130,7 +131,7 @@
         "body": "Erstelle manuell ein Backup oder einen Export und bewahre ihn an einem vertrauenswürdigen Ort auf. Exportierte Kopien liegen außerhalb des Schutzes der App."
       }
     ],
-    "featuresHeading": "Deine Gedanken, mit klaren Grenzen.",
+    "featuresHeading": "Eine Notiz, vier Vorschläge",
     "features": [
       {
         "title": "Notizen, Aufgaben und Routinen zusammen",
@@ -192,16 +193,10 @@
     },
     "preview": {
       "eyebrow": "Ein Blick in QtO",
-      "notesLabel": "Notizen",
-      "note": "Ein ruhiger Ort für die Ideen, die ich behalten möchte.",
-      "caption": "Beispielansicht auf Grundlage der Notizen-Navigation von QtO; kein App-Screenshot.",
-      "navigationLabel": "Beispielhafte App-Navigation",
-      "tabs": [
-        "KI-Inbox",
-        "Aufgaben",
-        "Notizen",
-        "Routine",
-        "Statistik"
+      "captions": [
+        "Ein Treffen, eine Präsentation und eine tägliche Gewohnheit in einer Notiz.",
+        "QtO ergänzt einen Titel und trennt die drei Gedanken.",
+        "Prüfe Termin, Aufgabe, Routine und das Label „Arbeit“, bevor du sie übernimmst."
       ],
       "androidNav": "Android",
       "closingPayoff": "Deine Gedanken haben einen Platz. Den nächsten Schritt bestimmst du."

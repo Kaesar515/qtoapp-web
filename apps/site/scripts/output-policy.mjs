@@ -21,6 +21,8 @@ export function androidDestination(availability) {
 
 export function unexpectedHtmlDestinations(content, config) {
   const violations = [];
+  const projectLinks = new Set(config.appRepository === 'https://github.com/Kaesar515/QtO'
+    ? [config.appRepository, config.appRepository + '/releases'] : []);
   const android = androidDestination(config.androidAvailability);
   const providerNotices = new Set((config.privacyNoticeLinks ?? []).map(({ url: value }) => {
     const url = new URL(value);
@@ -42,7 +44,7 @@ export function unexpectedHtmlDestinations(content, config) {
         }
       } else if (url.origin !== config.canonicalOrigin || url.username || url.password) {
         if (!(tag.toLowerCase() === 'a' && name.toLowerCase() === 'href'
-          && ((android && url.href === android) || providerNotices.has(url.href)))) {
+          && ((android && url.href === android) || projectLinks.has(url.href) || providerNotices.has(url.href)))) {
           violations.push('unexpected external destination');
         }
       }

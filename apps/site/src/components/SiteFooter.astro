@@ -33,6 +33,10 @@ const groups: Array<{ label: string; pages: PageKey[] }> = [
               </a>
             </li>
           ))}
+          {groupIndex === 0 && <>
+            <li><a href={siteConfig.appRepository}><bdi>QtO · GitHub</bdi></a></li>
+            <li><a href={siteConfig.appRepository + '/releases'}>{messages.common.releases}</a></li>
+          </>}
         </ul>
       </div>
     ))}

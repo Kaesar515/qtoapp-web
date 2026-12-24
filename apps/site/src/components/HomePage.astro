@@ -47,7 +47,7 @@ const androidAction = resolveAndroidAction(siteConfig.androidAvailability, messa
 <section class="closing wrap" id="download" aria-labelledby="download-title" data-reveal>
   <div><p class="eyebrow accent" dir="ltr">QtO / Android</p><h2 id="download-title">{home.visual.closingHeading}</h2><p>{home.preview.closingPayoff}</p></div>
   <div class="closing-actions">
-    {siteConfig.androidAvailability.status === 'unavailable' ? <span class="android-status"><span aria-hidden="true"></span>{messages.download.unavailable.label}</span> : <a class="button" href={androidAction.href} target="_blank" rel="noopener noreferrer">{androidAction.label}<span aria-hidden="true">↗</span></a>}
+    {!androidAction.external ? <span class="android-status"><span aria-hidden="true"></span>{messages.download.unavailable.label}</span> : <a class="button" href={androidAction.href} target="_blank" rel="noopener noreferrer">{androidAction.label}<span aria-hidden="true">↗</span></a>}
     <p class="availability">{androidAction.status}</p>
     <a class="text-link" href={supportPath}>{messages.navigation.support}<span aria-hidden="true">↗</span></a>
   </div>

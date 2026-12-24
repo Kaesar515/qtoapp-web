@@ -14,7 +14,7 @@ if (mode !== 'draft' && mode !== 'production') {
 const root = fileURLToPath(new URL('../dist', import.meta.url));
 const forbiddenExtensions = new Set(['.env', '.md', '.ts', '.tsx', '.map']);
 const forbiddenNames = new Set(['package.json', 'package-lock.json', 'CODEX.md']);
-const allowedExtensions = new Set(['.html', '.css', '.js', '.json', '.png', '.woff2', '.svg', '.txt', '.xml']);
+const allowedExtensions = new Set(['.html', '.css', '.js', '.json', '.png', '.webp', '.woff2', '.svg', '.txt', '.xml']);
 const allowedTopLevel = new Set(['_astro', 'assets', 'licenses', 'en', 'de', 'ar', 'ru', '404.html', 'index.html', 'robots.txt', 'sitemap.xml', 'build-metadata.json', 'support', 'beta-feedback', 'privacy', 'impressum', 'ai-reporting', 'accessibility']);
 const secretPattern = /(BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|QTO_RELEASE_APPROVAL_REFERENCE=|QTO_AI_CONTENT_REPORT_ENDPOINT=)/;
 

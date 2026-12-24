@@ -36,3 +36,13 @@ describe('navigation versus resource destinations', () => {
     expect(unexpectedHtmlDestinations('<a href="mailto:support@qtoapp.de.evil.test">Mail</a>', config)).not.toEqual([]);
   });
 });
+
+it('allows only the two QtO project links for navigation, never as remote assets', () => {
+  const appRepository = 'https://github.com/Kaesar515/QtO';
+  const site = { ...config, appRepository };
+  for (const url of [appRepository, appRepository + '/releases']) {
+    expect(unexpectedHtmlDestinations(`<a href="${url}">QtO</a>`, site)).toEqual([]);
+    expect(unexpectedHtmlDestinations(`<img src="${url}">`, site)).toHaveLength(1);
+    expect(unexpectedHtmlDestinations(`<a href="${url}?redirect=1">QtO</a>`, site)).toHaveLength(1);
+  }
+});
