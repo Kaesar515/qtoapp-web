@@ -93,6 +93,16 @@ test('gallery controls and project buttons work on desktop and RTL phones', asyn
     const buttons = page.locator('.gallery-controls button');
     const position = page.locator('.gallery-controls output');
     await expect(buttons.first()).toBeDisabled();
+    const screen = page.locator('#screens a').first();
+    await screen.scrollIntoViewIfNeeded();
+    await expect(page.locator('#screens')).toHaveCSS('scrollbar-width', 'none');
+    for (const button of await buttons.all()) {
+      await expect.poll(async () => {
+        const image = (await screen.boundingBox())!;
+        const box = (await button.boundingBox())!;
+        return Math.abs(box.y + box.height / 2 - image.y - image.height / 2);
+      }).toBeLessThan(2);
+    }
     await buttons.last().click();
     await expect(position).toHaveText(width === 390 ? '2 / 7' : '2–4 / 7');
     await buttons.first().focus();

@@ -17,4 +17,5 @@ The owner also authorized updating Astro, Vitest and affected indirect dependenc
 
 ## Screenshot gallery update
 
-The owner approved publishing the seven-image gallery, translated navigation and prominent Android repository buttons. The four additional demo images show the AI Inbox, linked task, routine and on-device chat. The updated production digest is fdddda1f8866179d5e3ed3a4a3fa75005e7272236c1c0d479f868054bf4deae7.
+The owner approved publishing the seven-image gallery, translated navigation and prominent Android repository buttons. The four additional demo images show the AI Inbox, linked task, routine and on-device chat. The updated production digest is 0c36c48014c56461e20812dd9009a72e1134b525fa8543b5eb2a9ce1dfa0dd7b.
+The gallery uses owner-requested side arrows and hides the horizontal scrollbar while retaining touch scrolling.

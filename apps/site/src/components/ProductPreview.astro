@@ -8,22 +8,28 @@ const screens = ['capture', 'refined', 'review', 'inbox', 'task', 'routine', 'ch
 <section class="product-preview section wrap" aria-labelledby="product-preview-title" data-reveal>
   <p class="eyebrow accent">{home.preview.eyebrow}</p>
   <h2 id="product-preview-title">{home.featuresHeading}</h2>
-  <div class="gallery-controls" hidden>
-    <button type="button" aria-label={home.preview.previous} aria-controls="screens" disabled>←</button>
-    <output dir="ltr"></output>
-    <button type="button" aria-label={home.preview.next} aria-controls="screens">→</button>
-  </div>
-  <div class="preview-gallery" id="screens">
-    {screens.map((name, index) => {
-      const src = '/assets/screenshots/' + name + '.webp';
-      const caption = home.preview.captions[index];
-      return (
-        <figure>
-          <a href={src}><img src={src} width="830" height="1280" loading="lazy" alt={caption} /></a>
-          <figcaption><span aria-hidden="true">0{index + 1}</span>{caption}</figcaption>
-        </figure>
-      );
-    })}
+  <div class="gallery-frame">
+    <div class="gallery-controls" hidden>
+      <button type="button" aria-label={home.preview.previous} aria-controls="screens" disabled>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7" /></svg>
+      </button>
+      <output dir="ltr"></output>
+      <button type="button" aria-label={home.preview.next} aria-controls="screens">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+    <div class="preview-gallery" id="screens">
+      {screens.map((name, index) => {
+        const src = '/assets/screenshots/' + name + '.webp';
+        const caption = home.preview.captions[index];
+        return (
+          <figure>
+            <a href={src}><img src={src} width="830" height="1280" loading="lazy" alt={caption} /></a>
+            <figcaption><span aria-hidden="true">0{index + 1}</span>{caption}</figcaption>
+          </figure>
+        );
+      })}
+    </div>
   </div>
 </section>
 <script>
@@ -55,7 +61,11 @@ const screens = ['capture', 'refined', 'review', 'inbox', 'task', 'routine', 'ch
   previous.onclick = () => move(-1);
   next.onclick = () => move(1);
   gallery.addEventListener('scroll', update, { passive: true });
-  new ResizeObserver(update).observe(gallery);
+  const screen = gallery.querySelector('a')!;
+  new ResizeObserver(() => {
+    controls.style.top = screen.offsetHeight / 2 + 'px';
+    update();
+  }).observe(screen);
   controls.hidden = false;
   update();
 </script>
