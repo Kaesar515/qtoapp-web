@@ -58,6 +58,7 @@ export interface Messages {
     preview: {
       eyebrow: string;
       captions: [string, string, string, string, string, string, string];
+      close: string;
       previous: string;
       next: string;
       androidNav: string;

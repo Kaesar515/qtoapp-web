@@ -206,7 +206,8 @@
       "androidNav": "Android",
       "closingPayoff": "Deine Gedanken haben einen Platz. Den nächsten Schritt bestimmst du.",
       "previous": "Vorheriger Screenshot",
-      "next": "Nächster Screenshot"
+      "next": "Nächster Screenshot",
+      "close": "Ansicht schließen"
     }
   },
   "support": {

@@ -82,7 +82,20 @@ test('QtO screenshots open at full size and app links target the Android project
       await expect(image).toHaveAttribute('alt', /.+/);
     }
     await gallery.locator('a').last().click();
-    await expect(page).toHaveURL(/\/assets\/screenshots\/chat\.webp$/);
+    const viewer = page.getByRole('dialog');
+    await expect(viewer).toBeVisible();
+    await expect(viewer.locator('img')).toHaveAttribute('src', '/assets/screenshots/chat.webp');
+    await viewer.locator('.viewer-controls button').last().click();
+    await expect(viewer.locator('img')).toHaveAttribute('src', '/assets/screenshots/capture.webp');
+    await page.keyboard.press(locale === 'ar' ? 'ArrowLeft' : 'ArrowRight');
+    await expect(viewer.locator('img')).toHaveAttribute('src', '/assets/screenshots/refined.webp');
+    await viewer.locator('.viewer-controls button').first().click();
+    await page.keyboard.press('Escape');
+    await expect(viewer).toBeHidden();
+    await expect(gallery.locator('a').first()).toBeFocused();
+    await gallery.locator('a').first().click();
+    await viewer.locator('.viewer-close').click();
+    await expect(viewer).toBeHidden();
   }
 });
 

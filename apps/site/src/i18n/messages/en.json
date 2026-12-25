@@ -206,7 +206,8 @@
       "androidNav": "Android",
       "closingPayoff": "Your thoughts have a place. The next step remains yours.",
       "previous": "Previous screenshot",
-      "next": "Next screenshot"
+      "next": "Next screenshot",
+      "close": "Close viewer"
     }
   },
   "support": {
