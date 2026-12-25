@@ -83,7 +83,7 @@ test('Android actions match the exact built availability in every locale', async
       const destination = new URL(android.status === 'testing' ? android.invitationUrl : android.playStoreUrl).href;
       expect(new URL(destination).protocol).toBe('https:');
       if (android.status === 'public') expect(new URL(destination).hostname).toBe('play.google.com');
-      for (const selector of ['.hero-actions .button', '.closing a.button']) {
+      for (const selector of ['.hero-actions .button:not(.github-action)', '.closing a.button:not(.github-action)']) {
         await expect(page.locator(selector)).toHaveAttribute('href', destination);
         await expect(page.locator(selector)).toContainText(copy.label);
         await expect(page.locator(selector)).toHaveAttribute('rel', 'noopener noreferrer');

@@ -13,7 +13,8 @@
     "footerProduct": "Produkt",
     "footerHelp": "Hilfe",
     "footerLegal": "Vertrauen & Rechtliches",
-    "footerNavigation": "Fußnavigation"
+    "footerNavigation": "Fußnavigation",
+    "github": "Auf GitHub ansehen"
   },
   "navigation": {
     "home": "Startseite",
@@ -196,10 +197,16 @@
       "captions": [
         "Ein Treffen, eine Präsentation und eine tägliche Gewohnheit in einer Notiz.",
         "QtO ergänzt einen Titel und trennt die drei Gedanken.",
-        "Prüfe Termin, Aufgabe, Routine und das Label „Arbeit“, bevor du sie übernimmst."
+        "Prüfe Termin, Aufgabe, Routine und das Label „Arbeit“, bevor du sie übernimmst.",
+        "Prüfe Vorschläge aus deinen Notizen im KI-Posteingang.",
+        "Öffne die Aufgabe zur Präsentation, um die ursprüngliche Notiz zu sehen.",
+        "Hake dein morgendliches Glas Wasser in den Routinen ab.",
+        "Stelle der lokalen KI eine Frage auf Englisch und wechsle dann zu Deutsch."
       ],
       "androidNav": "Android",
-      "closingPayoff": "Deine Gedanken haben einen Platz. Den nächsten Schritt bestimmst du."
+      "closingPayoff": "Deine Gedanken haben einen Platz. Den nächsten Schritt bestimmst du.",
+      "previous": "Vorheriger Screenshot",
+      "next": "Nächster Screenshot"
     }
   },
   "support": {

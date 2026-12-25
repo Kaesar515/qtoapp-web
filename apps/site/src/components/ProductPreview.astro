@@ -3,12 +3,17 @@ import type { Messages } from '../i18n';
 interface Props { messages: Messages; }
 const { messages } = Astro.props;
 const { home } = messages;
-const screens = ['capture', 'refined', 'review'];
+const screens = ['capture', 'refined', 'review', 'inbox', 'task', 'routine', 'chat'];
 ---
 <section class="product-preview section wrap" aria-labelledby="product-preview-title" data-reveal>
   <p class="eyebrow accent">{home.preview.eyebrow}</p>
   <h2 id="product-preview-title">{home.featuresHeading}</h2>
-  <div class="preview-gallery">
+  <div class="gallery-controls" hidden>
+    <button type="button" aria-label={home.preview.previous} aria-controls="screens" disabled>←</button>
+    <output dir="ltr"></output>
+    <button type="button" aria-label={home.preview.next} aria-controls="screens">→</button>
+  </div>
+  <div class="preview-gallery" id="screens">
     {screens.map((name, index) => {
       const src = '/assets/screenshots/' + name + '.webp';
       const caption = home.preview.captions[index];
@@ -21,3 +26,36 @@ const screens = ['capture', 'refined', 'review'];
     })}
   </div>
 </section>
+<script>
+  const gallery = document.querySelector<HTMLElement>('#screens')!;
+  const controls = document.querySelector<HTMLElement>('.gallery-controls')!;
+  const buttons = controls.querySelectorAll('button');
+  const previous = buttons.item(0);
+  const next = buttons.item(1);
+  const output = controls.querySelector('output')!;
+  const slides = gallery.querySelectorAll('figure');
+  const rtl = getComputedStyle(gallery).direction === 'rtl';
+  const step = () => Math.abs(slides.item(1).offsetLeft - slides.item(0).offsetLeft);
+  function update() {
+    const first = Math.round(Math.abs(gallery.scrollLeft) / step()) + 1;
+    const visible = Math.round(gallery.clientWidth / step());
+    const last = Math.min(slides.length, first + visible - 1);
+    const range = visible === 1 ? String(first) : first + '–' + last;
+    const label = range + ' / ' + slides.length;
+    if (output.value !== label) output.value = label;
+    previous.disabled = first === 1;
+    next.disabled = last === slides.length;
+  }
+  function move(direction: number) {
+    gallery.scrollBy({
+      left: direction * step() * (rtl ? -1 : 1),
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  }
+  previous.onclick = () => move(-1);
+  next.onclick = () => move(1);
+  gallery.addEventListener('scroll', update, { passive: true });
+  new ResizeObserver(update).observe(gallery);
+  controls.hidden = false;
+  update();
+</script>

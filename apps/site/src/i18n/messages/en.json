@@ -13,7 +13,8 @@
     "footerProduct": "Product",
     "footerHelp": "Help",
     "footerLegal": "Trust & legal",
-    "footerNavigation": "Footer navigation"
+    "footerNavigation": "Footer navigation",
+    "github": "View on GitHub"
   },
   "navigation": {
     "home": "Home",
@@ -34,7 +35,7 @@
       "status": "Explore QtO through Android testing."
     },
     "public": {
-      "label": "Get it on Google Play",
+      "label": "Download on Google Play",
       "status": "Notes, tasks, and routines for Android."
     }
   },
@@ -196,10 +197,16 @@
       "captions": [
         "A meeting, a presentation and a daily habit, typed in one note.",
         "QtO adds a title and separates the three thoughts.",
-        "Review the event, task, routine and work label before adding them."
+        "Review the event, task, routine and work label before adding them.",
+        "Review suggestions from your notes in the AI Inbox.",
+        "Open the presentation task to see the note it came from.",
+        "Check off your morning glass of water in Routines.",
+        "Ask the on-device AI a question in English, then switch to German."
       ],
       "androidNav": "Android",
-      "closingPayoff": "Your thoughts have a place. The next step remains yours."
+      "closingPayoff": "Your thoughts have a place. The next step remains yours.",
+      "previous": "Previous screenshot",
+      "next": "Next screenshot"
     }
   },
   "support": {

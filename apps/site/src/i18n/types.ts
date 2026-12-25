@@ -34,6 +34,7 @@ export interface Messages {
   locale: Locale;
   common: {
     releases: string;
+    github: string;
     brandName: string;
     skipToContent: string;
     languageSelector: string;
@@ -56,7 +57,9 @@ export interface Messages {
   home: {
     preview: {
       eyebrow: string;
-      captions: [string, string, string];
+      captions: [string, string, string, string, string, string, string];
+      previous: string;
+      next: string;
       androidNav: string;
       closingPayoff: string;
     };

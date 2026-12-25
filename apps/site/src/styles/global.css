@@ -88,7 +88,15 @@ summary::-webkit-details-marker { display: none; }
 .sample-caption { font-size: 12px; color: var(--color-muted); margin-block-start: 25px; }
 .product-preview { padding-block: 94px; border-block: 1px solid var(--color-border); }
 .product-preview h2 { margin-block: 18px 40px; }
-.preview-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 42px); }
+.gallery-controls:not([hidden]) { display: flex; align-items: center; gap: 12px; margin-block: -18px 22px; }
+.gallery-controls button { border-radius: 50%; width: 44px; height: 44px; background: var(--color-surface); border: 1px solid var(--color-muted); color: var(--color-warm); font-size: 22px; cursor: pointer; }
+.gallery-controls button:enabled:hover { color: var(--color-accent); border-color: currentColor; }
+.gallery-controls button:disabled { opacity: .4; cursor: default; }
+[dir="rtl"] .gallery-controls button { transform: scaleX(-1); }
+.gallery-controls output { font-variant-numeric: tabular-nums; min-width: 7ch; text-align: center; }
+.preview-gallery { --gap: clamp(16px, 3vw, 42px); display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--gap)) / 3); gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; scrollbar-color: var(--color-muted) transparent; scrollbar-width: thin; }
+.preview-gallery figure { scroll-snap-align: start; }
+.preview-gallery a:focus-visible { outline-offset: -4px; }
 .preview-gallery a { display: block; border-radius: 20px; overflow: hidden; border: 1px solid #3d424b; background: black; cursor: zoom-in; }
 .preview-gallery a:hover { border-color: var(--color-accent); }
 .preview-gallery figcaption { display: flex; gap: 12px; margin-block-start: 18px; color: var(--color-muted); }
@@ -184,6 +192,11 @@ details[open] .disclosure-mark::after { transform: none; }
 .closing h2 { font-size: 44px; margin-block: 18px; max-width: 18ch; }
 .closing p:not(.eyebrow) { color: var(--color-muted); font-size: 14px; }
 .closing-actions { text-align: end; }
+.download-buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: end; }
+.button.github-action { color: var(--color-warm); background: transparent; border-color: var(--color-muted); }
+.button.github-action:hover { color: var(--color-accent); border-color: currentColor; }
+.hero-actions, .download-buttons { gap: 14px; }
+.hero-actions .text-link { flex-basis: 100%; justify-content: center; }
 .closing-actions .availability { margin-block-start: 18px; max-width: 310px; margin-inline-start: auto; font-size: 12px; }
 .closing-actions .text-link { margin-block-start: 14px; color: var(--color-warm); }
 .android-status { display: inline-flex; align-items: center; gap: 12px; padding: 13px 18px; border: 1px solid var(--color-accent); border-radius: 9px; color: var(--color-accent); font-size: 14px; font-weight: 600; }
@@ -263,6 +276,7 @@ html[lang="ru"] h1 { font-size: clamp(44px, 5.3vw, 76px); letter-spacing: -.04em
   .detail-copy { max-width: 650px; margin-inline: auto; }
   .closing { grid-template-columns: 1fr; gap: 22px; padding: 42px; }
   .closing h2 { max-width: none; }
+  .download-buttons { justify-content: start; }
   .closing-actions { text-align: start; }
   .closing-actions .availability { margin-inline-start: 0; max-width: 520px; }
 }
@@ -287,6 +301,7 @@ html[lang="ru"] h1 { font-size: clamp(44px, 5.3vw, 76px); letter-spacing: -.04em
   .hero { padding-block: 48px 30px; text-align: start; }
   .hero h1 { font-size: clamp(39px, 7.3vw, 56px); letter-spacing: -.05em; margin-block: 22px; }
   .hero .description { font-size: 16px; line-height: 1.7; margin-inline: 0; }
+  .hero-actions .text-link { justify-content: start; }
   .hero-actions { justify-content: start; gap: 16px; margin-block-start: 24px; }
   .hero .availability { margin-inline: 0; font-size: 13px; }
   .button { min-height: 48px; padding: 12px 19px; font-size: 14px; gap: 16px; }
@@ -302,7 +317,7 @@ html[lang="ru"] h1 { font-size: clamp(44px, 5.3vw, 76px); letter-spacing: -.04em
   .result-note { margin-inline: 6px 0; }
   .sample-caption { text-align: center; font-size: 12px; margin-block-start: 18px; }
   .product-preview.section { padding-block: 44px; }
-  .preview-gallery { grid-template-columns: 1fr; gap: 36px; max-width: 400px; margin-inline: auto; }
+  .preview-gallery { grid-auto-columns: 100%; max-width: 400px; margin-inline: auto; }
   .product-rail { display: grid; grid-template-columns: 1fr; gap: 12px; padding-block: 24px; font-size: 12px; }
   .section { padding-block: 48px; }
   .section-head, .details-grid, .faq { grid-template-columns: 1fr; gap: 30px; }

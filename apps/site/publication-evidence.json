@@ -4,29 +4,29 @@
   "approval": {
     "approved": true,
     "date": "2026-12-24",
-    "evidence": "docs/ReleaseApproval.md — owner requested screenshot, localized copy, Play and GitHub update and publication",
-    "reviewedContentSha256": "436b1e54b696cf3f49e6d0d8203a9772614af5f3efb08e5c047a39721c7e535a"
+    "evidence": "docs/ReleaseApproval.md — owner authorized seven screenshots, localized controls, app links and publication",
+    "reviewedContentSha256": "fdddda1f8866179d5e3ed3a4a3fa75005e7272236c1c0d479f868054bf4deae7"
   },
   "copy": {
     "en": {
       "approved": true,
       "date": "2026-12-24",
-      "evidence": "docs/ReleaseApproval.md — owner requested screenshot, localized copy, Play and GitHub update and publication"
+      "evidence": "docs/ReleaseApproval.md — owner authorized seven screenshots, localized controls, app links and publication"
     },
     "de": {
       "approved": true,
       "date": "2026-12-24",
-      "evidence": "docs/ReleaseApproval.md — owner requested screenshot, localized copy, Play and GitHub update and publication"
+      "evidence": "docs/ReleaseApproval.md — owner authorized seven screenshots, localized controls, app links and publication"
     },
     "ar": {
       "approved": true,
       "date": "2026-12-24",
-      "evidence": "docs/ReleaseApproval.md — owner requested screenshot, localized copy, Play and GitHub update and publication"
+      "evidence": "docs/ReleaseApproval.md — owner authorized seven screenshots, localized controls, app links and publication"
     },
     "ru": {
       "approved": true,
       "date": "2026-12-24",
-      "evidence": "docs/ReleaseApproval.md — owner requested screenshot, localized copy, Play and GitHub update and publication"
+      "evidence": "docs/ReleaseApproval.md — owner authorized seven screenshots, localized controls, app links and publication"
     }
   },
   "legal": {
@@ -48,12 +48,12 @@
   "assets": {
     "approved": true,
     "date": "2026-12-24",
-    "evidence": "docs/ReleaseApproval.md — owner requested screenshot, localized copy, Play and GitHub update and publication"
+    "evidence": "docs/ReleaseApproval.md — owner authorized seven screenshots, localized controls, app links and publication"
   },
   "design": {
     "approved": true,
     "date": "2026-12-24",
-    "evidence": "docs/ReleaseApproval.md — owner requested screenshot, localized copy, Play and GitHub update and publication"
+    "evidence": "docs/ReleaseApproval.md — owner authorized seven screenshots, localized controls, app links and publication"
   },
   "host": {
     "approved": true,

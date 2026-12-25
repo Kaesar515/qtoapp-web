@@ -73,7 +73,7 @@ test('QtO screenshots open at full size and app links target the Android project
     await page.goto('/' + locale + '/');
     const gallery = page.locator('.preview-gallery');
     await gallery.scrollIntoViewIfNeeded();
-    await expect(gallery.locator('img')).toHaveCount(3);
+    await expect(gallery.locator('img')).toHaveCount(7);
     await expect(page.locator('footer a[href="https://github.com/Kaesar515/QtO"]')).toHaveCount(1);
     await expect(page.locator('footer a[href="https://github.com/Kaesar515/QtO/releases"]')).toHaveCount(1);
     for (const image of await gallery.locator('img').all()) {
@@ -82,6 +82,26 @@ test('QtO screenshots open at full size and app links target the Android project
       await expect(image).toHaveAttribute('alt', /.+/);
     }
     await gallery.locator('a').last().click();
-    await expect(page).toHaveURL(/\/assets\/screenshots\/review\.webp$/);
+    await expect(page).toHaveURL(/\/assets\/screenshots\/chat\.webp$/);
+  }
+});
+
+test('gallery controls and project buttons work on desktop and RTL phones', async ({ page }) => {
+  for (const [locale, width] of [['en', 1280], ['ar', 390]] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/' + locale + '/');
+    const buttons = page.locator('.gallery-controls button');
+    const position = page.locator('.gallery-controls output');
+    await expect(buttons.first()).toBeDisabled();
+    await buttons.last().click();
+    await expect(position).toHaveText(width === 390 ? '2 / 7' : '2–4 / 7');
+    await buttons.first().focus();
+    await page.keyboard.press('Enter');
+    await expect(buttons.first()).toBeDisabled();
+    for (const area of ['.hero-actions', '.closing-actions']) {
+      const link = page.locator(area + ' .github-action');
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute('href', 'https://github.com/Kaesar515/QtO');
+    }
   }
 });

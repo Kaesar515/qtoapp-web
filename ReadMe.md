@@ -10,6 +10,8 @@ This repository contains the website, interactive examples and support pages in 
 
 The site uses Astro and TypeScript. See the [build guide](docs/BuildGuide.md) for local setup, tests and deployment, or read the [contribution guide](Contributing.md).
 
-## License
+## Download and license
+
+[![Download on Google Play](docs/download.svg)](https://play.google.com/store/apps/details?id=de.qtoapp.qto)
 
 First-party website code and documentation use the [PolyForm Noncommercial License 1.0.0](LICENSE). See the [required notice](NOTICE), [commercial licensing](CommercialLicensing.md), [brand policy](TrademarkPolicy.md) and [third-party notices](docs/ThirdPartyNotices.md).

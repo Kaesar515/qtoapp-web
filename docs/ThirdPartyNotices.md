@@ -20,7 +20,7 @@ This inventory records declarations, not a substitute for upstream terms or a cl
 
 ## Branding and illustrations
 
-QtO logos were supplied as project brand material; their distribution scope must be approved separately. The product preview uses three owner-supplied QtO Android screenshots with sample content. The separate interactive examples are illustrations. Do not substitute user screenshots without privacy review. See [brand policy](../TrademarkPolicy.md).
+QtO logos were supplied as project brand material; their distribution scope must be approved separately. The product preview uses seven owner-supplied QtO Android screenshots with sample content. The separate interactive examples are illustrations. Do not substitute user screenshots without privacy review. See [brand policy](../TrademarkPolicy.md).
 
 ## First-party license
 

@@ -18,6 +18,7 @@ const androidAction = resolveAndroidAction(siteConfig.androidAvailability, messa
     <p class="description">{messages.home.intro}</p>
     <div class="hero-actions">
       <a class="button" href={!androidAction.external ? '#download' : androidAction.href} target={androidAction.external ? '_blank' : undefined} rel={androidAction.external ? 'noopener noreferrer' : undefined}>{androidAction.label}<span aria-hidden="true">{androidAction.external ? '↗' : '↓'}</span></a>
+      <a class="button github-action" href={siteConfig.appRepository} target="_blank" rel="noopener noreferrer">{messages.common.github}<span aria-hidden="true">↗</span></a>
       <a class="text-link" href="#workflow">{messages.home.visual.workflowLink}<span aria-hidden="true">↓</span></a>
     </div>
   </div>

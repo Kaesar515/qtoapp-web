@@ -14,3 +14,7 @@ The owner requested publication of the real Android screenshots, localized descr
 
 The production content digest for this update is `436b1e54b696cf3f49e6d0d8203a9772614af5f3efb08e5c047a39721c7e535a`.
 The owner also authorized updating Astro, Vitest and affected indirect dependencies and retesting before publication.
+
+## Screenshot gallery update
+
+The owner approved publishing the seven-image gallery, translated navigation and prominent Android repository buttons. The four additional demo images show the AI Inbox, linked task, routine and on-device chat. The updated production digest is fdddda1f8866179d5e3ed3a4a3fa75005e7272236c1c0d479f868054bf4deae7.
